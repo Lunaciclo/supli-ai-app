@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Supli AI — Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F2EC;--w:#fff;--bk:#111;--mu:#888;--bo:#E2DDD4;--sg:#B8D4C0;--ac:#2D6A4F;--ac2:#40916C;--acl:#74C69D;--in:#C8C4E8;--am:#F0D090;--co:#F0C4B0;--pur:#8B7FD4}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Inter',sans-serif;background:var(--bg);max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative}
+.content{flex:1;overflow-y:auto}.content::-webkit-scrollbar{display:none}
+
+/* NAV */
+.bnav{display:flex;background:var(--w);border-top:1.5px solid var(--bo);padding:8px 8px 22px;flex-shrink:0}
+.bni{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;border-radius:14px;cursor:pointer}
+.bni.active{background:#EDF6F1}
+.bni-lbl{font-size:9px;font-weight:700;color:var(--mu);white-space:nowrap;font-family:'Inter',sans-serif}
+.bni.active .bni-lbl{color:var(--ac)}
+.bni-dot{width:4px;height:4px;border-radius:50%;background:var(--ac);opacity:0}
+.bni.active .bni-dot{opacity:1}
+
+/* FAB removido */
+
+
+
+
+
+
+
+
+
+
+100%{top:180px}}
+
+
+
+/* MASCOTE */
+@keyframes mF{0%,100%{transform:translateY(0) rotate(-.8deg)}50%{transform:translateY(-5px) rotate(.8deg)}}
+@keyframes mPump{0%,100%{transform:scale(1)}30%{transform:scale(1.12)}60%{transform:scale(.96)}}
+@keyframes mSleep{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes mCelebrate{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-10px) rotate(-5deg)}75%{transform:translateY(-10px) rotate(5deg)}}
+@keyframes zFloat{0%,100%{transform:translateY(0);opacity:.8}50%{transform:translateY(-8px);opacity:.3}}
+@keyframes confFall{0%{transform:translateY(-5px) rotate(0);opacity:1}100%{transform:translateY(40px) rotate(360deg);opacity:0}}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.2)}100%{transform:scale(1)}}
+.popping{animation:pop .25s ease forwards}
+
+/* HEADER */
+.hdr{padding:.9rem 1.25rem .6rem;display:flex;align-items:center;justify-content:space-between}
+.hdr-greeting{font-size:11px;color:var(--mu);font-weight:500;margin-bottom:1px}
+.hdr-name{font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;color:var(--bk);letter-spacing:-.4px;line-height:1}
+.hdr-right{display:flex;align-items:center;gap:7px}
+.streak-pill{display:flex;align-items:center;gap:7px;background:var(--w);border-radius:14px;padding:7px 11px;border:.5px solid var(--bo);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.streak-num{font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:800;color:var(--bk);line-height:1}
+.streak-lbl{font-size:8px;font-weight:700;color:var(--mu);letter-spacing:.5px;text-transform:uppercase}
+.streak-divider{width:1px;height:22px;background:var(--bo)}
+.streak-sub{font-size:9px;color:var(--ac);font-weight:600;line-height:1.35}
+.notif-btn{width:34px;height:34px;border-radius:12px;background:var(--w);border:.5px solid var(--bo);display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.notif-dot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#E24B4A;border:1.5px solid var(--bg)}
+
+/* MASCOTE CARD */
+.mascote-card{margin:.1rem 1.1rem .7rem;border-radius:20px;padding:.85rem 1rem;display:flex;align-items:center;gap:8px;position:relative;overflow:hidden;min-height:96px;transition:background .5s;cursor:pointer}
+.mascote-card::before{content:'';position:absolute;width:80px;height:80px;background:rgba(116,198,157,.15);border-radius:50%;top:-20px;right:40px;pointer-events:none}
+.mc-svg-wrap{flex-shrink:0;position:relative;z-index:2}
+.mc-msg{flex:1;position:relative;z-index:2}
+.mc-ey{font-size:9px;color:var(--acl);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:.2rem;opacity:.85;font-family:'Inter',sans-serif}
+.mc-title{font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:800;color:#fff;line-height:1.2;margin-bottom:.2rem}
+.mc-sub{font-size:11px;color:rgba(255,255,255,.65);line-height:1.55}
+.mc-sub b{color:var(--acl)}
+.mc-extra{position:absolute;pointer-events:none;z-index:10}
+.tip-nav{display:flex;gap:4px;margin-top:.5rem}
+.tip-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .2s}
+.tip-dot.on{background:var(--acl);width:14px;border-radius:3px}
+
+/* SCORE */
+.score-bar{margin:0 1.1rem .7rem;background:var(--w);border-radius:16px;border:.5px solid var(--bo);padding:.75rem 1rem;display:flex;align-items:center;gap:10px}
+.score-ring{position:relative;width:48px;height:48px;flex-shrink:0}
+.score-ring svg{transform:rotate(-90deg)}
+.score-val{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Bricolage Grotesque',sans-serif;font-size:12px;font-weight:800;color:var(--ac)}
+.score-info{flex:1}
+.score-title{font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:700;color:var(--bk);margin-bottom:2px}
+.score-sub{font-size:10px;color:var(--mu)}
+.score-pts{display:flex;align-items:center;gap:3px;background:var(--am);border-radius:9px;padding:5px 10px;flex-direction:column}
+.score-pts-n{font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:800;color:#5A3A00;line-height:1}
+.score-pts-l{font-size:8px;color:#7A4A00;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+
+/* PRÓXIMO */
+.proximo{margin:0 1.1rem .7rem;background:var(--w);border-radius:18px;border:.5px solid var(--bo);overflow:hidden}
+.prox-header{background:var(--ac);padding:.55rem 1rem;display:flex;align-items:center;justify-content:space-between}
+.prox-ey{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.prox-timer{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#fff}
+.prox-body{padding:.8rem 1rem}
+.prox-row{display:flex;align-items:center;gap:10px}
+.prox-cap{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.prox-info{flex:1}
+.prox-name{font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:800;color:var(--bk)}
+.prox-dose{font-size:10px;color:var(--mu);margin-top:2px}
+.prox-btn{padding:8px 14px;background:var(--ac);border:none;border-radius:10px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;flex-shrink:0}
+
+/* SEÇÃO */
+.sec-wrap{margin:0 1.1rem .65rem}
+.sec-lbl{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ac);font-weight:700;margin-bottom:.6rem;display:flex;align-items:center;justify-content:space-between}
+.sec-lbl span{font-size:10px;color:var(--mu);letter-spacing:0;text-transform:none;font-weight:600}
+
+/* CHECKLIST */
+.supl-list{display:flex;flex-direction:column;gap:6px}
+.supl-item{background:var(--w);border-radius:13px;border:.5px solid var(--bo);padding:.6rem .9rem;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all .2s}
+.supl-item.done{background:#F0F7F3;border-color:var(--acl)}
+.supl-cap{width:7px;height:34px;border-radius:3px;flex-shrink:0}
+.supl-info{flex:1}
+.supl-name{font-family:'Bricolage Grotesque',sans-serif;font-size:13px;font-weight:800;color:var(--bk)}
+.supl-item.done .supl-name{color:var(--ac)}
+.supl-when{font-size:10px;color:var(--mu);margin-top:1px}
+.supl-chk{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--bo);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.supl-item.done .supl-chk{background:var(--ac);border-color:var(--ac)}
+.chk-ico{opacity:0;transition:opacity .15s}
+.supl-item.done .chk-ico{opacity:1}
+
+/* HÁBITOS */
+.habit-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px}
+.habit-card{background:var(--w);border-radius:13px;border:.5px solid var(--bo);padding:.6rem .4rem;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:76px}
+.habit-card.done{background:#F0F7F3;border-color:var(--acl)}
+.habit-name{font-size:9px;font-weight:700;color:var(--bk);line-height:1.3;text-align:center}
+.habit-card.done .habit-name{color:var(--ac)}
+.habit-pts{font-size:8px;color:var(--mu);font-weight:600}
+.habit-card.done .habit-pts{color:var(--ac)}
+
+/* EXAME */
+.exame-card{margin:0 1.1rem .7rem;background:var(--w);border-radius:18px;border:.5px solid var(--bo);padding:.9rem 1rem;display:flex;align-items:center;gap:12px}
+.exame-left{flex:1}
+.exame-ey{font-size:9px;color:var(--ac);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:.25rem}
+.exame-title{font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:800;color:var(--bk);margin-bottom:.25rem;line-height:1.2}
+.exame-sub{font-size:10px;color:var(--mu);line-height:1.5;margin-bottom:.6rem}
+.exame-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 13px;background-color:#2D6A4F;border:none;border-radius:10px;color:#fff;font-size:11px;font-weight:700;cursor:pointer;width:100%}
+.exame-right{flex-shrink:0}
+
+/* CONQUISTA */
+.conq{margin:0 1.1rem 1rem;background:linear-gradient(135deg,var(--am),var(--co));border-radius:16px;padding:.8rem 1rem;display:flex;align-items:center;gap:10px}
+.conq-left{flex:1}
+.conq-ey{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#7A4A00;margin-bottom:2px}
+.conq-title{font-family:'Bricolage Grotesque',sans-serif;font-size:14px;font-weight:800;color:#3A2000}
+.conq-sub{font-size:10px;color:#7A5000;margin-top:2px}
+.conq-btn{font-size:10px;font-weight:700;color:#5A3A00;background:rgba(255,255,255,.5);border:none;border-radius:8px;padding:6px 10px;cursor:pointer;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="content">
+
+ <!-- HEADER -->
+ <div class="hdr">
+  <div>
+   <div class="hdr-greeting">Bom dia,</div>
+   <div class="hdr-name">Daniele</div>
+  </div>
+  <div class="hdr-right">
+   <div class="streak-pill">
+    <svg width="16" height="20" viewBox="0 0 18 22" fill="none">
+     <path d="M9 0C9 0 13 5 12.5 8.5C14.5 6.5 15 4 15 4C15 4 18 7.5 17 12C16.2 15.8 13 18.5 9 19C5 18.5 1.8 15.8 1 12C0 7.5 3 4 3 4C3 4 3.5 6.5 5.5 8.5C5 5 9 0 9 0Z" fill="url(#fg)"/>
+     <path d="M9 8C9 8 11 10.5 10.8 13C11.8 12 12 10.5 12 10.5C12 10.5 14 12 13.5 14.5C13 16.5 11.2 17.5 9 17.5C6.8 17.5 5 16.5 4.5 14.5C4 12 6 10.5 6 10.5C6 10.5 6.2 12 7.2 13C7 10.5 9 8 9 8Z" fill="white" opacity=".5"/>
+     <defs><linearGradient id="fg" x1="9" y1="0" x2="9" y2="19" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#F0D090"/><stop offset="100%" stop-color="#E8850A"/></linearGradient></defs>
+    </svg>
+    <div><div class="streak-num">12</div><div class="streak-lbl">dias</div></div>
+    <div class="streak-divider"></div>
+    <div><div class="streak-sub">Sequência</div><div class="streak-sub">perfeita</div></div>
+   </div>
+   <div class="notif-btn">
+    <svg width="15" height="16" viewBox="0 0 16 17" fill="none"><path d="M8 1C8 1 3 3.5 3 9V12L1 13.5V14.5H15V13.5L13 12V9C13 3.5 8 1 8 1Z" fill="#111"/><path d="M6.3 14.5C6.5 15.4 7.2 16 8 16C8.8 16 9.5 15.4 9.7 14.5H6.3Z" fill="#111"/><circle cx="12" cy="3.5" r="2.5" fill="#E24B4A"/></svg>
+    <div class="notif-dot"></div>
+   </div>
+  </div>
+ </div>
+
+ <!-- MASCOTE + DICAS -->
+ <div class="mascote-card" id="mc" style="background:linear-gradient(135deg,#1B4332,#2D6A4F)" onclick="nextTip()">
+  <div id="mc-svg" style="flex-shrink:0;position:relative;z-index:2"></div>
+  <div class="mc-msg">
+   <div class="mc-ey" id="mc-ey">Dica do dia</div>
+   <div class="mc-title" id="mc-title">Magnésio e temperatura</div>
+   <div class="mc-sub" id="mc-sub">O <b>magnésio</b> que você toma à noite funciona melhor com o quarto fresco. Temperatura ideal entre <b>18 e 20°C</b>.</div>
+   <div class="tip-nav" id="tip-nav">
+    <div class="tip-dot on"></div><div class="tip-dot"></div><div class="tip-dot"></div><div class="tip-dot"></div><div class="tip-dot"></div>
+   </div>
+  </div>
+ </div>
+
+ <!-- SCORE -->
+ <div class="score-bar">
+  <div class="score-ring">
+   <svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="#E2DDD4" stroke-width="4.5"/><circle cx="24" cy="24" r="20" fill="none" stroke="#2D6A4F" stroke-width="4.5" stroke-dasharray="94 126" stroke-linecap="round"/></svg>
+   <div class="score-val">75%</div>
+  </div>
+  <div class="score-info">
+   <div class="score-title">Adesão esta semana</div>
+   <div class="score-sub">5 de 7 suplementos tomados hoje</div>
+  </div>
+  <div class="score-pts"><div class="score-pts-n">340</div><div class="score-pts-l">pts</div></div>
+ </div>
+
+ <!-- PRÓXIMO -->
+ <div class="proximo">
+  <div class="prox-header">
+   <div class="prox-ey">Próximo suplemento</div>
+   <div class="prox-timer"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="white" stroke-width="1.2" opacity=".7"/><path d="M6 3.5V6L7.5 7.5" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>Em 2h 30min</div>
+  </div>
+  <div class="prox-body">
+   <div class="prox-row">
+    <div class="prox-cap" style="background:linear-gradient(135deg,#4A3A8A,#8B7FD4)">
+     <svg width="18" height="24" viewBox="0 0 230 300" fill="none"><path d="M56 152Q56 38 115 38Q174 38 174 152Z" fill="rgba(255,255,255,.35)"/><path d="M56 152Q56 266 115 266Q174 266 174 152Z" fill="rgba(255,255,255,.18)"/><rect x="52" y="144" width="126" height="16" fill="rgba(255,255,255,.25)" rx="4"/></svg>
+    </div>
+    <div class="prox-info">
+     <div class="prox-name">Magnésio Glicinato</div>
+     <div class="prox-dose">400mg, 1h antes de dormir, com água</div>
+    </div>
+    <button class="prox-btn" onclick="this.textContent='Tomado';this.style.background='#40916C'">Tomei</button>
+   </div>
+  </div>
+ </div>
+
+ <!-- CHECKLIST -->
+ <div class="sec-wrap">
+  <div class="sec-lbl">Suplementos de hoje <span>5/7 ✓</span></div>
+  <div class="supl-list">
+   <div class="supl-item done" onclick="tog(this)"><div class="supl-cap" style="background:#C8C4E8"></div><div class="supl-info"><div class="supl-name">NAC</div><div class="supl-when">Manhã em jejum, 600mg</div></div><div class="supl-chk"><span class="chk-ico"><svg width="11" height="8" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+   <div class="supl-item done" onclick="tog(this)"><div class="supl-cap" style="background:#40916C"></div><div class="supl-info"><div class="supl-name">Whey Isolado</div><div class="supl-when">Pós-treino, 30g</div></div><div class="supl-chk"><span class="chk-ico"><svg width="11" height="8" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+   <div class="supl-item done" onclick="tog(this)"><div class="supl-cap" style="background:#5B9BD5"></div><div class="supl-info"><div class="supl-name">Creatina</div><div class="supl-when">Pós-treino, 5g com suco</div></div><div class="supl-chk"><span class="chk-ico"><svg width="11" height="8" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+   <div class="supl-item done" onclick="tog(this)"><div class="supl-cap" style="background:#F0D090"></div><div class="supl-info"><div class="supl-name">DIM</div><div class="supl-when">Almoço, 200mg com gordura</div></div><div class="supl-chk"><span class="chk-ico"><svg width="11" height="8" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+   <div class="supl-item done" onclick="tog(this)"><div class="supl-cap" style="background:#F0C4B0"></div><div class="supl-info"><div class="supl-name">Colágeno Verisol</div><div class="supl-when">Lanche, 10g com vitamina C</div></div><div class="supl-chk"><span class="chk-ico"><svg width="11" height="8" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+   <div class="supl-item" onclick="tog(this)"><div class="supl-cap" style="background:#2D6A4F"></div><div class="supl-info"><div class="supl-name">Vitamina D3 + K2</div><div class="supl-when">Jantar, 5.000 UI com gordura</div></div><div class="supl-chk"><span class="chk-ico"><svg width="11" height="8" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+   <div class="supl-item" onclick="tog(this)"><div class="supl-cap" style="background:#8B7FD4"></div><div class="supl-info"><div class="supl-name">Magnésio Glicinato</div><div class="supl-when">Noite, 400mg</div></div><div class="supl-chk"><span class="chk-ico"><svg width="11" height="8" viewBox="0 0 12 9" fill="none"><path d="M1 4L4.5 7.5L11 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+  </div>
+ </div>
+
+ <!-- HÁBITOS -->
+ <div class="sec-wrap">
+  <div class="sec-lbl">Hábitos de hoje <span>2/4 ✓</span></div>
+  <div class="habit-grid">
+   <div class="habit-card done" onclick="togH(this)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="#F0D090"/><line x1="12" y1="2" x2="12" y2="4.5" stroke="#E8950A" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="19.5" x2="12" y2="22" stroke="#E8950A" stroke-width="2" stroke-linecap="round"/><line x1="2" y1="12" x2="4.5" y2="12" stroke="#E8950A" stroke-width="2" stroke-linecap="round"/><line x1="19.5" y1="12" x2="22" y2="12" stroke="#E8950A" stroke-width="2" stroke-linecap="round"/><line x1="5.3" y1="5.3" x2="7" y2="7" stroke="#E8950A" stroke-width="1.8" stroke-linecap="round"/><line x1="18.7" y1="5.3" x2="17" y2="7" stroke="#E8950A" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <div class="habit-name">Sol pela manhã</div><div class="habit-pts">+10 pts ✓</div>
+   </div>
+   <div class="habit-card done" onclick="togH(this)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 8 7 8 11C8 13.2 9.8 15 12 15C14.2 15 16 13.2 16 11C16 7 12 2 12 2Z" fill="#5B9BD5"/><path d="M12 15V21" stroke="#5B9BD5" stroke-width="2" stroke-linecap="round"/><path d="M9 18.5H15" stroke="#5B9BD5" stroke-width="2" stroke-linecap="round"/></svg>
+    <div class="habit-name">2,5L de água</div><div class="habit-pts">+10 pts ✓</div>
+   </div>
+   <div class="habit-card" onclick="togH(this)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="4.5" r="2.2" fill="#888"/><path d="M12 7.5L10 14L8 21" stroke="#888" stroke-width="1.8" stroke-linecap="round"/><path d="M12 7.5L14 14L16 21" stroke="#888" stroke-width="1.8" stroke-linecap="round"/><path d="M9.5 12H14.5" stroke="#888" stroke-width="1.8" stroke-linecap="round"/><path d="M8 21L6.5 18.5" stroke="#888" stroke-width="1.8" stroke-linecap="round"/><path d="M16 21L17.5 18.5" stroke="#888" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <div class="habit-name">Caminhada hoje</div><div class="habit-pts">+15 pts</div>
+   </div>
+   <div class="habit-card" onclick="togH(this)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 12.5C21 17.2 16.97 21 12 21C7.03 21 3 17.2 3 12.5" stroke="#888" stroke-width="1.8" stroke-linecap="round"/><path d="M3 12C3 7.3 7.03 3.5 12 3.5C14 3.5 15.9 4.1 17.4 5.2" stroke="#888" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2.5 2.5"/><path d="M9.5 9.5C9.8 10.5 10.8 11.2 12 11.2C13.2 11.2 14.2 10.5 14.5 9.5" stroke="#888" stroke-width="1.5" stroke-linecap="round"/><path d="M9.5 14.5C10 15.5 10.9 16.2 12 16.2C13.1 16.2 14 15.5 14.5 14.5" stroke="#888" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <div class="habit-name">Dormi bem</div><div class="habit-pts">+10 pts</div>
+   </div>
+  </div>
+ </div>
+
+ <!-- EXAME -->
+ <div class="exame-card">
+  <div class="exame-left">
+   <div class="exame-ey">Refine seu protocolo</div>
+   <div class="exame-title">Envie seu exame de sangue</div>
+   <div class="exame-sub">A IA analisa seus biomarcadores e ajusta as indicações com precisão.</div>
+   <button class="exame-btn">
+    <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 1V10" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M3.5 4.5L7 1L10.5 4.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="1" y="10" width="12" height="2.5" rx="1.25" fill="#fff"/></svg>
+    Enviar exame
+   </button>
+  </div>
+  <div class="exame-right">
+   <svg width="60" height="70" viewBox="0 0 58 68" fill="none">
+    <rect x="4" y="2" width="42" height="54" rx="6" fill="#F0F7F3" stroke="#B8D4C0" stroke-width="1.5"/>
+    <path d="M34 2L46 14H34V2Z" fill="#B8D4C0"/>
+    <rect x="10" y="20" width="24" height="2.5" rx="1.5" fill="#B8D4C0"/>
+    <rect x="10" y="26" width="20" height="2.5" rx="1.5" fill="#B8D4C0"/>
+    <rect x="10" y="33" width="26" height="14" rx="3" fill="white" stroke="#E2DDD4" stroke-width="1"/>
+    <polyline points="13,43 17,38 21,41 25,35 29,37 33,34" stroke="#2D6A4F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="33" cy="34" r="2" fill="#2D6A4F"/>
+    <circle cx="44" cy="54" r="13" fill="#2D6A4F"/>
+    <path d="M44 46V53M44 46L41 49M44 46L47 49" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="38" y1="57" x2="50" y2="57" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+   </svg>
+  </div>
+ </div>
+
+ <!-- CONQUISTA -->
+ <div class="conq">
+  <div style="width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+   <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#E8850A" stroke="#E8850A" stroke-width="1" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="conq-left">
+   <div class="conq-ey">Próxima conquista</div>
+   <div class="conq-title">2 semanas perfeitas</div>
+   <div class="conq-sub">Faltam 2 dias, você está quase lá!</div>
+  </div>
+  <button class="conq-btn">Ver todas</button>
+ </div>
+
+</div><!-- /content -->
+
+
+
+<!-- BOTTOM NAV -->
+<div class="bnav">
+ <div class="bni active"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 10.5L12 3L21 10.5V20C21 20.6 20.6 21 20 21H15V15H9V21H4C3.4 21 3 20.6 3 20V10.5Z" fill="#2D6A4F"/><rect x="9" y="15" width="6" height="6" rx="1" fill="#74C69D"/></svg><div class="bni-lbl" style="color:var(--ac)">Home</div><div class="bni-dot" style="opacity:1"></div></div>
+ <div class="bni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="13" width="4" height="8" rx="1.5" fill="#888"/><rect x="10" y="8" width="4" height="13" rx="1.5" fill="#888"/><rect x="17" y="11" width="4" height="10" rx="1.5" fill="#888"/><polyline points="3,12 9,6.5 15,9.5 21,4.5" stroke="#888" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="21" cy="4.5" r="2" fill="#888"/></svg><div class="bni-lbl">Progresso</div><div class="bni-dot"></div></div>
+ <div class="bni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 3.5 15.5 3.5 9.5C3.5 6.9 5.7 5 8.2 5C10 5 11.5 5.9 12.3 7.3C13 5.9 14.6 5 16.4 5C18.9 5 21 6.9 21 9.5C21 15.5 12 21 12 21Z" fill="#888"/><path d="M9.5 10Q12 7.5 14.5 10Q12 15.5 9.5 10Z" fill="white" opacity=".7"/></svg><div class="bni-lbl">Bem-estar</div><div class="bni-dot"></div></div>
+ <div class="bni"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="#888"/><path d="M4 20C4 16.7 7.6 14 12 14C16.4 14 20 16.7 20 20" stroke="#888" stroke-width="2" stroke-linecap="round"/></svg><div class="bni-lbl">Perfil</div><div class="bni-dot"></div></div>
+</div>
+
+<script>
+// MASCOTE
+function mascoteSVG(face){
+  const faces={
+    normal:`<ellipse cx="86" cy="110" rx="20" ry="22" fill="white"/><ellipse cx="144" cy="110" rx="20" ry="22" fill="white"/><ellipse cx="86" cy="112" rx="13" ry="14" fill="url(#mig)"/><ellipse cx="144" cy="112" rx="13" ry="14" fill="url(#mig)"/><ellipse cx="86" cy="113" rx="8" ry="8.5" fill="#060e08"/><ellipse cx="144" cy="113" rx="8" ry="8.5" fill="#060e08"/><ellipse cx="91" cy="107" rx="5" ry="4.5" fill="white" opacity=".92"/><ellipse cx="149" cy="107" rx="5" ry="4.5" fill="white" opacity=".92"/><path d="M68 92Q79 86 97 90" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M133 90Q151 86 162 92" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M90 135Q115 152 140 135" fill="white"/>`,
+  };
+  return `<svg width="62" height="78" viewBox="0 0 230 300" fill="none">
+    <defs>
+      <linearGradient id="mct" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8B7FD4"/><stop offset="60%" stop-color="#5B9BD5"/><stop offset="100%" stop-color="#74C69D"/></linearGradient>
+      <linearGradient id="mcb" x1="0" y1="0" x2=".5" y2="1"><stop offset="0%" stop-color="#74C69D"/><stop offset="100%" stop-color="#40916C"/></linearGradient>
+      <radialGradient id="mig" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#2D6A4F"/><stop offset="100%" stop-color="#081C15"/></radialGradient>
+      <filter id="mfs"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="rgba(0,0,0,.18)"/></filter>
+    </defs>
+    <g filter="url(#mfs)">
+      <path d="M56 152Q56 266 115 266Q174 266 174 152Z" fill="url(#mcb)"/>
+      <rect x="52" y="144" width="126" height="16" fill="#0a1a0f" rx="5"/>
+      <path d="M56 152Q56 38 115 38Q174 38 174 152Z" fill="url(#mct)"/>
+    </g>
+    ${faces[face]||faces.normal}
+    <path d="M58 132Q26 124 20 140Q14 158 32 157Q44 156 56 147" fill="url(#mct)"/>
+    <ellipse cx="18" cy="150" rx="13" ry="10" fill="url(#mct)" transform="rotate(-12,18,150)"/>
+    <path d="M172 132Q204 124 210 140Q216 158 198 157Q186 156 174 147" fill="url(#mcb)"/>
+    <ellipse cx="92" cy="261" rx="24" ry="11" fill="url(#mcb)" opacity=".9"/>
+    <ellipse cx="138" cy="261" rx="24" ry="11" fill="url(#mcb)" opacity=".9"/>
+  </svg>`;
+}
+
+const TIPS=[
+  {ey:'Dica do dia',title:'Magnésio e temperatura',sub:'O <b>magnésio</b> que você toma à noite funciona melhor com o quarto fresco. Temperatura ideal entre <b>18 e 20°C</b>.'},
+  {ey:'Biohacking',title:'Luz solar nos primeiros 30 min',sub:'Ancora o <b>cortisol</b> e melhora o sono à noite. Potencializa a vitamina D do seu protocolo.'},
+  {ey:'Biohacking',title:'Jejum de 12h ativa a autofagia',sub:'Seu <b>NAC em jejum</b> pela manhã está perfeitamente alinhado com esse processo de limpeza celular.'},
+  {ey:'Estilo de vida',title:'Respiração 4-7-8',sub:'Inspira 4s, segura 7s, expira 8s. Reduz <b>cortisol</b> em minutos e potencializa o magnésio à noite.'},
+  {ey:'Nutrição',title:'Caldo de ossos 2x por semana',sub:'Fornece glicina e colágeno naturais que <b>complementam o Verisol</b> do seu protocolo.'},
+];
+let tc=0;
+function nextTip(){
+  tc=(tc+1)%TIPS.length;
+  const t=TIPS[tc];
+  document.getElementById('mc-ey').textContent=t.ey;
+  document.getElementById('mc-title').textContent=t.title;
+  document.getElementById('mc-sub').innerHTML=t.sub;
+  document.querySelectorAll('.tip-dot').forEach((d,i)=>d.classList.toggle('on',i===tc));
+}
+
+function tog(el){
+  el.classList.toggle('done');
+  const c=el.querySelector('.supl-chk');
+  c.classList.add('popping');
+  setTimeout(()=>c.classList.remove('popping'),300);
+}
+function togH(el){el.classList.toggle('done');}
+document.getElementById('mc-svg').innerHTML=mascoteSVG('normal');
+</script>
+</body>
+</html>

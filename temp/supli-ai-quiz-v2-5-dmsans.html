@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supli AI, Descubra seu Protocolo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F2EC;--w:#fff;--bk:#111;--mu:#888;--bo:#E2DDD4;--sg:#B8D4C0;--ac:#2D6A4F;--acl:#74C69D;--rd:#E24B4A;--bl:#5B9BD5;--in:#C8C4E8;--am:#F0D090}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--bk);max-width:480px;margin:0 auto;min-height:100vh}
+#qz{min-height:100vh}
+
+/* ── SPLASH ── */
+.splash{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2.5rem 1.5rem 2.5rem;position:relative;overflow:hidden;background:var(--bg)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.6;pointer-events:none}
+.bl1{width:320px;height:320px;background:var(--sg);top:-100px;left:-100px}
+.bl2{width:240px;height:240px;background:var(--in);bottom:-80px;right:-80px}
+.bl3{width:180px;height:180px;background:var(--am);top:42%;left:54%}
+.splash-top{display:flex;flex-direction:column;align-items:center;z-index:2;width:100%}
+.splash-logo{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:800;letter-spacing:-1px;color:var(--bk);text-align:center;margin-bottom:8px}
+.splash-logo .ai{color:var(--ac)}
+.splash-pill{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--bk);color:var(--bg);border-radius:999px;padding:5px 18px;font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin:0 auto 1.75rem;width:fit-content}
+.splash-pill-dot{width:6px;height:6px;border-radius:50%;background:var(--acl);animation:ldPulse 2s ease-in-out infinite}
+@keyframes ldPulse{0%,100%{transform:scale(1)}50%{transform:scale(.4);opacity:.4}}
+.splash-mascot{position:relative;width:180px;height:225px;margin:0 auto}
+.splash-shadow{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:90px;height:14px;background:rgba(0,0,0,.1);border-radius:50%;filter:blur(8px);animation:mSh 3.8s ease-in-out infinite}
+@keyframes mSh{0%,100%{width:90px;opacity:.25}50%{width:65px;opacity:.12}}
+.splash-headline{font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:800;letter-spacing:-.5px;line-height:1.2;text-align:center;margin-bottom:.75rem;z-index:2}
+.splash-headline em{font-style:italic;color:var(--ac)}
+.splash-sub{font-size:15px;color:var(--mu);text-align:center;line-height:1.6;z-index:2;padding:0 8px}
+.splash-claim{display:inline-flex;align-items:center;gap:5px;background:rgba(45,106,79,.08);border:1px solid rgba(45,106,79,.2);border-radius:999px;padding:5px 13px;font-size:10px;font-weight:600;color:var(--ac);letter-spacing:.2px;z-index:2;margin-top:10px}
+.splash-sub b{color:var(--bk);font-weight:600}
+.splash-bottom{display:flex;flex-direction:column;align-items:center;z-index:2;width:100%}
+.social-proof{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:1.25rem}
+.avatars{display:flex}
+.av{width:28px;height:28px;border-radius:50%;border:2.5px solid var(--bg);margin-left:-9px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;background:var(--sg);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.av:first-child{margin-left:0}
+.proof-txt{font-size:12px;color:var(--mu);line-height:1.4}
+.proof-txt b{color:var(--bk);font-weight:600}
+.splash-cta{width:100%;padding:17px;background:#2D6A4F;border:none;border-radius:18px;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:800;cursor:pointer;letter-spacing:-.2px;box-shadow:0 8px 28px rgba(45,106,79,.4);margin-bottom:1rem;transition:all .2s}
+.splash-cta:active{opacity:.88;transform:scale(.99)}
+.splash-login{font-size:12px;color:var(--mu);cursor:pointer}
+.splash-login span{color:var(--ac);font-weight:600;text-decoration:underline}
+
+/* ── HEADER QUIZ ── */
+.hd{background:linear-gradient(160deg,#f0faf5,#EEE8FF 60%,var(--bg));padding:1.75rem 1.5rem 1.25rem;text-align:center;border-bottom:1.5px solid var(--bo)}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:800;letter-spacing:-1px;margin-bottom:4px}
+.logo .ai{color:var(--ac)}
+.mwrp{width:90px;height:115px;margin:.75rem auto;position:relative}
+.mfl{animation:mF 3.8s ease-in-out infinite}
+@keyframes mF{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+.msh{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);width:56px;height:10px;background:rgba(0,0,0,.1);border-radius:50%;filter:blur(6px);animation:mS 3.8s ease-in-out infinite}
+@keyframes mS{0%,100%{width:56px;opacity:.25}50%{width:40px;opacity:.12}}
+.eye-l,.eye-r{animation:eB 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.eye-r{animation-delay:.08s}
+@keyframes eB{0%,85%,100%{transform:scaleY(1)}91%{transform:scaleY(.05)}}
+.sp{animation:sP linear infinite;opacity:0}
+@keyframes sP{0%{opacity:0;transform:translateY(0) scale(.4)}18%{opacity:1}85%{opacity:.5}100%{opacity:0;transform:translateY(-60px) scale(1.2)}}
+.htit{font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:700;line-height:1.25;margin-bottom:4px}
+.htit em{font-style:italic;color:var(--ac)}
+.hsub{font-size:11px;color:var(--mu)}
+
+/* ── PROGRESS / MASCOT BAR ── */
+.bbg{display:flex;align-items:center;gap:8px;padding:.55rem 1.25rem;border-bottom:1.5px solid var(--bo);background:var(--w)}
+.bdt{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.b1c{background:var(--bl)}.b2c{background:var(--rd)}.b3c{background:var(--ac)}
+.bbl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#333}
+.bbs{font-size:10px;color:var(--mu);margin-left:auto}
+.mb{display:flex;align-items:center;gap:9px;padding:.55rem 1.25rem;border-bottom:1.5px solid var(--bo);background:var(--w)}
+.mbw{width:28px;height:36px;flex-shrink:0;animation:mF 3.8s ease-in-out infinite}
+.mbc{font-size:11px;color:var(--mu)}
+.mbc strong{font-weight:600;color:var(--bk)}
+.pg{padding:.7rem 1.25rem;border-bottom:1.5px solid var(--bo);background:var(--w)}
+.pgm{display:flex;justify-content:space-between;margin-bottom:5px}
+.pgl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mu);font-weight:600}
+.pgf{font-size:11px;color:var(--mu)}
+.pgt{height:3px;background:var(--bo);border-radius:2px;overflow:hidden}
+.pgb{height:100%;background:var(--ac);border-radius:2px;transition:width .4s ease}
+
+/* ── QUESTION BODY ── */
+.bd{padding:1.25rem 1.25rem 0}
+.ey{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.eyg{color:var(--ac)}.eyb{color:var(--bl)}.eyr{color:var(--rd)}
+.chip{display:inline-flex;align-items:center;gap:5px;background:var(--sg);color:var(--ac);border-radius:999px;padding:3px 11px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:9px}
+.qt{font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:700;line-height:1.3;margin-bottom:4px}
+.qh{font-size:12px;color:var(--mu);margin-bottom:1rem;line-height:1.5}
+.mp{display:inline-flex;align-items:center;border:1.5px solid var(--bo);border-radius:999px;padding:4px 12px;font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#333;margin-bottom:.9rem}
+
+/* ── OPTIONS ── */
+.og{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.og .oc:last-child:nth-child(odd){grid-column:1/-1}
+.oc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:13px 8px;background:var(--w);border:1.5px solid var(--bo);border-radius:14px;cursor:pointer;font-family:'DM Sans',sans-serif;text-align:center;transition:all .18s;min-height:66px}
+.oc:hover{border-color:var(--acl);background:#f0faf5;transform:translateY(-1px)}
+.oc.sel{border-color:var(--ac);background:#E8F5EF}
+.oe{font-size:20px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0}.oe svg{width:28px;height:28px}.ol{font-size:11px;font-weight:600;line-height:1.3}
+.oc.sel .ol{color:var(--ac)}
+.opts{display:flex;flex-direction:column;gap:6px}
+.os{display:flex;align-items:center;gap:10px;width:100%;background:var(--w);border:1.5px solid var(--bo);border-radius:14px;padding:11px 13px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;color:#444;text-align:left;line-height:1.5;transition:all .18s}
+.os:hover{border-color:var(--acl);background:#f0faf5;transform:translateY(-1px)}
+.os.sel{border-color:var(--ac);background:#E8F5EF;color:var(--ac);font-weight:500}
+.om{width:18px;height:18px;min-width:18px;border-radius:50%;border:1.5px solid var(--bo);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s}
+.os.sel .om{border-color:var(--ac);background:var(--ac)}
+.om svg{width:9px;height:9px;stroke:transparent;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;display:block;transition:stroke .15s}
+.os.sel .om svg{stroke:#fff}
+.ot{flex:1;min-width:0}
+.om2{display:flex;align-items:center;gap:9px;width:100%;background:var(--w);border:1.5px solid var(--bo);border-radius:14px;padding:10px 13px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;color:#444;text-align:left;transition:all .18s}
+.om2:hover{border-color:var(--acl);background:#f0faf5;transform:translateY(-1px)}
+.om2.sel{border-color:var(--ac);background:#E8F5EF}
+.ock{width:18px;height:18px;min-width:18px;border-radius:5px;border:1.5px solid var(--bo);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s}
+.om2.sel .ock{border-color:var(--ac);background:var(--ac)}
+.ock svg{width:9px;height:9px;stroke:transparent;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;display:block;transition:stroke .15s}
+.om2.sel .ock svg{stroke:#fff}
+.oib{width:30px;height:30px;min-width:30px;border-radius:10px;background:var(--bg);border:1.5px solid var(--bo);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.oib svg{width:13px;height:13px;stroke:var(--mu);fill:none;stroke-width:1.5;display:block;transition:stroke .15s}
+.om2.sel .oib{background:var(--sg);border-color:var(--acl)}
+.om2.sel .oib svg{stroke:var(--ac)}
+.occ{flex:1;min-width:0}
+.olb{font-size:13px;font-weight:600;color:var(--bk);display:block;margin-bottom:1px}
+.ods{font-size:11px;color:var(--mu);display:block;line-height:1.4}
+.om2.sel .olb{color:var(--ac)}
+.scnt{font-size:11px;color:var(--mu);text-align:right;margin-top:7px}
+
+/* ── NAV ── */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.25rem;border-top:1.5px solid var(--bo);background:var(--w);margin-top:.75rem;position:sticky;bottom:0}
+.nbk{background:none;border:none;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;color:var(--mu);cursor:pointer;letter-spacing:1px;text-transform:uppercase;padding:6px 0}
+.nxt{background:var(--ac);color:#fff;border:none;border-radius:999px;padding:10px 22px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .18s;box-shadow:0 4px 14px rgba(45,106,79,.3)}
+.nxt:disabled{opacity:.25;cursor:not-allowed;box-shadow:none}
+.nxt:not(:disabled):hover{background:#1B4332;transform:translateY(-1px)}
+.nstp{font-size:11px;color:var(--mu)}
+
+/* ── EMAIL ── */
+.escr{padding:1.5rem 1.25rem;background:var(--bg)}
+.eiw{width:50px;height:50px;border-radius:50%;background:var(--sg);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
+.eiw svg{stroke:var(--ac);fill:none;stroke-width:1.5;display:block}
+.etit{font-family:'Bricolage Grotesque',sans-serif;font-size:21px;font-weight:700;text-align:center;margin-bottom:6px;line-height:1.3}
+.esb{font-size:12px;color:var(--mu);text-align:center;line-height:1.6;margin-bottom:1.25rem}
+.inp{width:100%;border:1.5px solid var(--bo);border-radius:12px;padding:11px 14px;font-size:13px;font-family:'DM Sans',sans-serif;background:var(--w);margin-bottom:8px;transition:border-color .18s}
+.inp:focus{outline:none;border-color:var(--ac)}
+.inp::placeholder{color:var(--mu)}
+.bcta{width:100%;background:var(--ac);color:#fff;border:none;border-radius:999px;padding:13px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;margin-top:4px}
+.prv{font-size:10px;color:var(--mu);text-align:center;margin-top:8px}
+
+/* ── LOADING ── */
+.ldw{display:flex;flex-direction:column;align-items:center;padding:3.5rem 1.5rem;background:var(--bg);min-height:60vh;justify-content:center}
+.ldl{width:40px;height:2px;background:var(--bo);margin-bottom:1.75rem;position:relative;overflow:hidden;border-radius:2px}
+.ldl::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--ac);animation:sl 1.4s ease-in-out infinite;border-radius:2px}
+@keyframes sl{0%{left:-100%}50%{left:0}100%{left:100%}}
+.ldt{font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:700;margin-bottom:4px;text-align:center}
+.lds{font-size:12px;color:var(--mu);text-align:center;line-height:1.6}
+
+/* ── RESULT ── */
+.rms{display:flex;flex-direction:column;align-items:center;padding:1.5rem 1.25rem 1rem;background:linear-gradient(160deg,#f0faf5,#EEE8FF 100%);border-bottom:1.5px solid var(--bo)}
+.rco{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ac);margin-top:.5rem}
+.rs{padding:1.1rem 1.25rem;border-bottom:1.5px solid var(--bo);background:var(--w)}
+.rs:nth-child(even){background:var(--bg)}
+.rsl{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--ac);font-weight:700;margin-bottom:.9rem;display:flex;align-items:center;gap:8px}
+.rsl::after{content:'';flex:1;height:1px;background:var(--bo)}
+.rbdg{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:.8rem}
+.rb{font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:700;background:var(--sg);color:var(--ac);border-radius:999px;padding:3px 10px}
+.rtt{font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:700;line-height:1.3;margin-bottom:8px}
+.rtt em{font-style:italic;color:var(--ac)}
+.rd{font-size:13px;color:#444;line-height:1.7}
+.ar{display:flex;gap:10px;padding:8px 0;border-bottom:1.5px solid var(--bo);align-items:flex-start}
+.ar:last-child{border-bottom:none;padding-bottom:0}
+.ad{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:6px}
+.adr{background:#E24B4A}.ada{background:#F0A030}.adg{background:#40916C}
+.at{font-size:12px;color:#444;line-height:1.65}
+.at strong{font-weight:600;color:var(--bk)}
+.sr{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.sl{font-size:12px;color:#444;width:130px;flex-shrink:0;font-weight:500}
+.st{flex:1;height:5px;background:var(--bo);border-radius:3px;overflow:hidden}
+.sb{height:100%;border-radius:3px;transition:width 1.4s cubic-bezier(.4,0,.2,1)}
+.sv{font-size:11px;color:var(--mu);min-width:36px;text-align:right}
+.ll{display:flex;flex-direction:column;gap:0}
+.li{padding:14px 0;border-bottom:1.5px solid var(--bo)}
+.li:last-child{border-bottom:none}
+.li-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.ln{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:800;color:var(--bo);width:22px;flex-shrink:0;margin-top:2px}
+.lb2{flex:1;min-width:0}
+.lnm{font-size:13px;font-weight:700;filter:blur(5px);user-select:none;margin-bottom:3px;color:var(--bk)}
+.ldo{font-size:11px;color:var(--ac);font-weight:600;filter:blur(5px);user-select:none;margin-bottom:2px}
+.lwy{font-size:11px;color:#555;filter:blur(5px);user-select:none;line-height:1.5;margin-bottom:6px}
+.ltg{font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:999px;flex-shrink:0;font-weight:700}
+.tc{background:var(--sg);color:var(--ac)}.tb{background:var(--in);color:#3B2D8A}.ts{background:var(--am);color:#5A3A00}
+.li-meta{display:flex;gap:6px;flex-wrap:wrap;filter:blur(5px);user-select:none;margin-bottom:6px}
+.li-tag{display:inline-flex;align-items:center;gap:4px;font-size:10px;padding:3px 9px;border-radius:999px;font-weight:600}
+.lt-h{background:#E6F1FB;color:#0C447C}
+.lt-d{background:var(--sg);color:var(--ac)}
+.lt-c{background:var(--am);color:#5A3A00}
+.li-marcas{display:flex;flex-direction:column;gap:4px;filter:blur(5px);user-select:none}
+.li-marca{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border-radius:9px;padding:7px 10px;font-size:11px}
+.lm-nome{font-weight:600;color:var(--bk)}
+.lm-info{display:flex;align-items:center;gap:8px}
+.lm-onde{font-size:10px;color:var(--mu)}
+.lm-pc{font-size:10px;font-weight:600;color:var(--ac)}
+.lm-link{font-size:10px;color:var(--bl);text-decoration:underline;cursor:pointer}
+.wbox{display:flex;gap:9px;padding:11px 13px;background:#FFF8E6;border:1.5px solid #F0C060;border-radius:12px;margin-bottom:8px}
+.wbox p{font-size:12px;color:#7A4A00;line-height:1.6}
+.wbox strong{font-weight:600}
+
+/* ── CTA / PAYWALL ── */
+.ctabl{margin:1.25rem;background:var(--bk);border-radius:20px;padding:1.5rem;position:relative;overflow:hidden}
+.ctabl::before{content:'';position:absolute;width:150px;height:150px;background:var(--ac);border-radius:50%;filter:blur(60px);opacity:.35;top:-40px;right:-40px;pointer-events:none}
+.cey{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--acl);font-weight:700;margin-bottom:.6rem}
+.ctt{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800;color:#fff;line-height:1.25;margin-bottom:8px}
+.ctt em{font-style:italic;color:var(--acl)}
+.cds{font-size:12px;color:rgba(255,255,255,.65);line-height:1.65;margin-bottom:1.1rem}
+.cit{display:flex;flex-direction:column;gap:6px;margin-bottom:1.25rem}
+.ci{display:flex;gap:8px;font-size:12px;color:rgba(255,255,255,.8);line-height:1.5;align-items:flex-start}
+.cck{width:16px;height:16px;min-width:16px;border-radius:50%;background:#40916C;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.cck svg{width:8px;height:8px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;display:block}
+.cdv{height:1px;background:rgba(255,255,255,.1);margin-bottom:1.1rem}
+.pr{display:flex;align-items:baseline;gap:8px;margin-bottom:3px}
+.pf{font-size:11px;color:rgba(255,255,255,.4)}
+.po{font-size:13px;color:rgba(255,255,255,.35);text-decoration:line-through}
+.pn{font-family:'Bricolage Grotesque',sans-serif;font-size:32px;font-weight:800;color:var(--acl)}
+.pnt{font-size:11px;color:rgba(255,255,255,.45);margin-bottom:1rem}
+.btnp{width:100%;background:var(--ac);color:#fff;border:none;border-radius:999px;padding:14px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 18px rgba(45,106,79,.5);margin-bottom:8px;position:relative;z-index:1;transition:all .18s}
+.btnp:hover{background:#1B4332;transform:translateY(-1px)}
+.btnps{font-size:10px;color:rgba(255,255,255,.4);text-align:center}
+.appt{margin:0 1.25rem 1.25rem;border:1.5px solid var(--bo);border-radius:16px;padding:1.1rem;background:var(--w)}
+.apptl{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--mu);margin-bottom:.75rem}
+.apppl{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
+.appp{flex:1;border:1.5px solid var(--bo);border-radius:12px;padding:.75rem .6rem;text-align:center;background:var(--bg)}
+.appp.best{border-color:var(--ac);background:#E8F5EF}
+.apptl2{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mu);font-weight:700;display:block;margin-bottom:3px}
+.appp.best .apptl2{color:var(--ac)}
+.appr{font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;line-height:1;display:flex;align-items:baseline;gap:2px;justify-content:center;white-space:nowrap;margin-bottom:4px}
+.appp.best .appr{color:var(--ac)}
+.appr span{font-size:11px;font-weight:400;color:var(--mu)}
+.appd{font-size:10px;color:var(--mu);line-height:1.4;text-align:center}
+.app-badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);background:rgba(45,106,79,.12);border-radius:100px;padding:2px 8px;margin-bottom:4px}
+.exb{margin:0 1.25rem 1.25rem;padding:12px 14px;border-left:3px solid var(--acl);background:var(--w);border-radius:0 12px 12px 0}
+.exb p{font-size:12px;color:#444;line-height:1.65}
+.exb strong{font-weight:600}
+.dsc{font-size:10px;color:var(--mu);text-align:center;padding:0 1.25rem 1.5rem;line-height:1.7}
+
+/* ── DISCLAIMER SCREEN ── */
+.disc-screen{display:flex;flex-direction:column;align-items:center;padding:2rem 1.5rem;max-width:420px;margin:0 auto;min-height:80vh;justify-content:center;gap:1rem}
+.disc-mascot{margin-bottom:.5rem}
+.disc-badge{background:#111;color:#F5F2EC;border-radius:999px;padding:5px 18px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.disc-title{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:800;color:#111;text-align:center;line-height:1.2;letter-spacing:-.5px}
+.disc-body{background:#fff;border-radius:20px;border:1.5px solid #E2DDD4;padding:1.25rem;width:100%;display:flex;flex-direction:column;gap:.85rem;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.disc-item{display:flex;align-items:flex-start;gap:10px}
+.disc-icon{width:22px;height:22px;border-radius:50%;background:#2D6A4F;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;flex-shrink:0;font-weight:700;margin-top:1px}
+.disc-text{font-size:13px;color:#444;line-height:1.6;font-family:'DM Sans',sans-serif}
+.disc-text strong{color:#111;font-weight:700}
+.disc-btn{width:100%;padding:15px;background:#2D6A4F;border:none;border-radius:14px;color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 4px 16px rgba(45,106,79,.4);transition:.2s;letter-spacing:-.2px}
+.disc-btn:hover{background:#40916C}
+.disc-note{font-size:10px;color:#888;text-align:center;line-height:1.6;font-family:'DM Sans',sans-serif;padding:0 1rem}
+
+</style>
+</head>
+<body>
+<div id="qz"></div>
+<script>
+var _AV=["data:image/jpeg;base64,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", "data:image/jpeg;base64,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", "data:image/jpeg;base64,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", "data:image/jpeg;base64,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", "data:image/jpeg;base64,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"];
+
+var CK='<svg viewBox="0 0 10 10" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:block;pointer-events:none"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg>';
+var WI='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#F0A030" stroke-width="1.5" stroke-linecap="round" style="display:block;flex-shrink:0"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+var MI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="display:block"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,7 12,14 22,7"/></svg>';
+var IC={energy:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polyline points="13,2 4,14 11,14 11,22 20,10 13,10 13,2"/></svg>',bone:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="display:block"><circle cx="5.5" cy="5.5" r="2"/><circle cx="18.5" cy="5.5" r="2"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/><line x1="7.5" y1="5.5" x2="16.5" y2="5.5"/><line x1="7.5" y1="18.5" x2="16.5" y2="18.5"/><line x1="5.5" y1="7.5" x2="5.5" y2="16.5"/><line x1="18.5" y1="7.5" x2="18.5" y2="16.5"/></svg>',scale:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:block"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><path d="M5 9l2.5 5H2.5L5 9z"/><path d="M19 9l2.5 5h-5L19 9z"/></svg>',brain:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M12 4a4 4 0 00-4 4 4 4 0 00-2.5 6.5V17a2 2 0 002 2h9a2 2 0 002-2v-2.5A4 4 0 0016 8a4 4 0 00-4-4z"/><line x1="12" y1="8" x2="12" y2="19"/></svg>',wave:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="display:block"><path d="M2 11c1.5-3 3-4 4.5-4S9 9 10.5 9s3-3 4.5-3S18 8 19.5 8 22 7 22 6"/><path d="M2 17c1.5-3 3-4 4.5-4S9 15 10.5 15s3-3 4.5-3S18 14 19.5 14 22 13 22 12"/></svg>',moon:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="display:block"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>',gut:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="display:block"><path d="M9 4c0 2.5 3 2.5 3 5S9 11.5 9 14s3 2.5 3 5"/><path d="M15 4c0 2.5-3 2.5-3 5s3 2.5 3 5-3 2.5-3 5"/></svg>',flame:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:block"><path d="M12 2c0 5.5-5.5 7-5.5 12a5.5 5.5 0 0011 0C17.5 9 12 7.5 12 2z"/></svg>',sport:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="display:block"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 010 20M2 12h20"/></svg>',skin:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="display:block"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>'};
+
+function mascot(e,w,h){
+  var id='m'+Math.random().toString(36).substr(2,4);
+  var faces={
+    happy:'<ellipse cx="86" cy="110" rx="22" ry="24" fill="white"/><ellipse cx="144" cy="110" rx="22" ry="24" fill="white"/><ellipse class="eye-l" cx="86" cy="112" rx="14" ry="15" fill="#1B4332"/><ellipse class="eye-r" cx="144" cy="112" rx="14" ry="15" fill="#1B4332"/><ellipse cx="92" cy="106" rx="6.5" ry="5.5" fill="white" opacity="0.9"/><ellipse cx="150" cy="106" rx="6.5" ry="5.5" fill="white" opacity="0.9"/><path d="M90 135 Q115 152 140 135" fill="white"/>',
+    focused:'<path d="M66 110 Q86 99 106 110 Q86 118 66 110Z" fill="white"/><path d="M124 110 Q144 99 164 110 Q144 118 124 110Z" fill="white"/><ellipse class="eye-l" cx="86" cy="109" rx="9" ry="7" fill="#1B4332"/><ellipse class="eye-r" cx="144" cy="109" rx="9" ry="7" fill="#1B4332"/><path d="M67 90 Q79 84 96 88" stroke="rgba(255,255,255,0.85)" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M134 88 Q150 84 162 90" stroke="rgba(255,255,255,0.85)" stroke-width="4.5" stroke-linecap="round" fill="none"/><ellipse cx="115" cy="136" rx="14" ry="6" fill="white" opacity="0.8"/>',
+    celebrating:'<path d="M66 110 Q86 96 106 110" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M124 110 Q144 96 164 110" stroke="white" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M88 132 Q115 152 142 132" fill="white"/><circle cx="46" cy="54" r="7" fill="#F0D090" opacity="0.9"/><circle cx="178" cy="44" r="5" fill="#F0C4B0" opacity="0.9"/><circle cx="188" cy="72" r="4" fill="#74C69D" opacity="0.9"/><circle cx="34" cy="78" r="4" fill="#8B7FD4" opacity="0.9"/>'
+  };
+  return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 230 300" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+id+'T" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8B7FD4"/><stop offset="60%" stop-color="#5B9BD5"/><stop offset="100%" stop-color="#74C69D"/></linearGradient><linearGradient id="'+id+'B" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#74C69D"/><stop offset="100%" stop-color="#40916C"/></linearGradient><linearGradient id="'+id+'S" x1="0.1" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="white" stop-opacity="0.2"/><stop offset="100%" stop-color="white" stop-opacity="0"/></linearGradient><filter id="'+id+'F"><feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="rgba(0,0,0,0.12)"/></filter></defs><g filter="url(#'+id+'F)"><path d="M56 152 Q56 266 115 266 Q174 266 174 152Z" fill="url(#'+id+'B)"/><rect x="52" y="144" width="126" height="16" fill="#111" rx="6"/><path d="M56 152 Q56 38 115 38 Q174 38 174 152Z" fill="url(#'+id+'T)"/><path d="M56 152 Q56 38 115 38 Q174 38 174 152Z" fill="url(#'+id+'S)"/></g>'+(faces[e]||faces.happy)+'<circle class="sp" cx="168" cy="80" r="5" fill="#F0D090" style="animation-duration:2.8s"/><circle class="sp" cx="52" cy="100" r="3.5" fill="#C8C4E8" style="animation-duration:3.4s;animation-delay:.8s"/></svg>';
+}
+
+// ── STATE ──
+var S_phase='splash',S_b1idx=0,S_b1ans={},S_b2idx=0,S_b2ans={},S_b3idx=0,S_b3ans={},S_sel=[],S_specFlow=[],S_specIdx=0,S_specAns={},S_uname='';
+var sexo=function(){return S_b1ans['pf1']||'nd';};
+var isF=function(){return sexo()==='f';};
+var isM=function(){return sexo()==='m';};
+
+// ── BLOCO 1, PERFIL (texto reescrito) ──
+var B1=[
+  {id:'pf1',q:'Qual é o seu sexo biológico?',hi:'Hormônios e metabolismo são diferentes, isso muda o protocolo.',tipo:'grid',
+   opts:[{v:'m',em:'♂️',lb:'Masculino'},{v:'f',em:'♀️',lb:'Feminino'},{v:'nd',em:'◎',lb:'Prefiro não informar'}]},
+  {id:'pf2',q:'Qual é a sua faixa etária?',hi:'Dosagens e prioridades mudam com a idade.',tipo:'grid',
+   opts:[{v:'15',em:'<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="10" r="6" fill="#74C69D"/><path d="M8 28C8 23.6 11.6 20 16 20C20.4 20 24 23.6 24 28" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="10" r="3" fill="#1B4332" opacity=".3"/><path d="M13 8.5Q16 6 19 8.5" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/><line x1="16" y1="3" x2="16" y2="1" stroke="#74C69D" stroke-width="2" stroke-linecap="round"/><line x1="11" y1="4.5" x2="10" y2="3" stroke="#74C69D" stroke-width="1.5" stroke-linecap="round"/><line x1="21" y1="4.5" x2="22" y2="3" stroke="#74C69D" stroke-width="1.5" stroke-linecap="round"/></svg>',lb:'15–24 anos'},{v:'25',em:'<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="10" r="6" fill="#8B7FD4"/><path d="M8 28C8 23.6 11.6 20 16 20C20.4 20 24 23.6 24 28" stroke="#6A5AB0" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="13.5" cy="9.5" rx="2" ry="2.5" fill="white" opacity=".9"/><ellipse cx="18.5" cy="9.5" rx="2" ry="2.5" fill="white" opacity=".9"/><ellipse cx="13.5" cy="9.5" rx="1.1" ry="1.3" fill="#1B4332"/><ellipse cx="18.5" cy="9.5" rx="1.1" ry="1.3" fill="#1B4332"/><path d="M13 13Q16 15.5 19 13" fill="white" opacity=".9"/><line x1="22" y1="6" x2="24" y2="4.5" stroke="#C8C4E8" stroke-width="1.5" stroke-linecap="round"/><line x1="22" y1="8" x2="25" y2="8" stroke="#C8C4E8" stroke-width="1.5" stroke-linecap="round"/></svg>',lb:'25–34 anos'},{v:'35',em:'<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="10" r="6" fill="#F0C4B0"/><path d="M8 28C8 23.6 11.6 20 16 20C20.4 20 24 23.6 24 28" stroke="#C08060" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="13.5" cy="9.5" rx="2" ry="2.5" fill="white" opacity=".9"/><ellipse cx="18.5" cy="9.5" rx="2" ry="2.5" fill="white" opacity=".9"/><ellipse cx="13.5" cy="9.5" rx="1.2" ry="1.3" fill="#1B4332"/><ellipse cx="18.5" cy="9.5" rx="1.2" ry="1.3" fill="#1B4332"/><path d="M13 13Q16 15.5 19 13" fill="white" opacity=".9"/><path d="M10 7Q11 5 13 6" stroke="#E8A080" stroke-width="1.2" stroke-linecap="round" fill="none"/><path d="M22 7Q21 5 19 6" stroke="#E8A080" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>',lb:'35–44 anos'},{v:'45',em:'<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="10" r="6" fill="#F0D090"/><path d="M8 28C8 23.6 11.6 20 16 20C20.4 20 24 23.6 24 28" stroke="#B07A10" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="13.5" cy="9.5" rx="2" ry="2.5" fill="white" opacity=".9"/><ellipse cx="18.5" cy="9.5" rx="2" ry="2.5" fill="white" opacity=".9"/><ellipse cx="13.5" cy="9.5" rx="1.2" ry="1.3" fill="#1B4332"/><ellipse cx="18.5" cy="9.5" rx="1.2" ry="1.3" fill="#1B4332"/><path d="M13 13Q16 15.5 19 13" fill="white" opacity=".9"/><path d="M9.5 8L11 7.5" stroke="#D0A020" stroke-width="1.5" stroke-linecap="round"/><path d="M22.5 8L21 7.5" stroke="#D0A020" stroke-width="1.5" stroke-linecap="round"/><path d="M10.5 5.5Q11 4 12.5 4.5" stroke="#D0A020" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>',lb:'45–54 anos'},{v:'55',em:'<svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="10" r="6" fill="#C8C4E8"/><path d="M8 28C8 23.6 11.6 20 16 20C20.4 20 24 23.6 24 28" stroke="#6A60A8" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="13.5" cy="9.5" rx="2" ry="2.5" fill="white" opacity=".9"/><ellipse cx="18.5" cy="9.5" rx="2" ry="2.5" fill="white" opacity=".9"/><ellipse cx="13.5" cy="9.5" rx="1.2" ry="1.3" fill="#1B4332"/><ellipse cx="18.5" cy="9.5" rx="1.2" ry="1.3" fill="#1B4332"/><path d="M13 13Q16 14.5 19 13" fill="white" opacity=".8"/><path d="M9.5 7.5L11.5 7" stroke="#A0A0C8" stroke-width="1.5" stroke-linecap="round"/><path d="M22.5 7.5L20.5 7" stroke="#A0A0C8" stroke-width="1.5" stroke-linecap="round"/><path d="M10 10L9 11.5" stroke="#A0A0C8" stroke-width="1.2" stroke-linecap="round"/><path d="M22 10L23 11.5" stroke="#A0A0C8" stroke-width="1.2" stroke-linecap="round"/></svg>',lb:'55+ anos'}]},
+  {id:'pf3',q:'Como é sua rotina de exercícios?',hi:'Isso muda as necessidades de magnésio, proteína e recuperação.',tipo:'single',
+   opts:[{v:'alto',lb:'Treino pesado, musculação ou cardio intenso'},{v:'mod',lb:'Treino moderado, 2 a 3 vezes por semana'},{v:'leve',lb:'Exercício leve, caminhadas ou alongamento'},{v:'nao',lb:'Não me exercito no momento'}]},
+  {id:'pf4',q:'Você está grávida ou amamentando?',hi:'Várias substâncias são contraindicadas nesse período.',tipo:'single',
+   opts:[{v:'grav',lb:'Sim, estou grávida'},{v:'ama',lb:'Sim, estou amamentando'},{v:'nao',lb:'Não'}],soF:true}
+];
+
+// ── BLOCO 2, SAÚDE & SEGURANÇA ──
+var B2=[
+  {id:'sf1',q:'Tem alguma condição de saúde diagnosticada?',hi:'Isso garante que seu protocolo seja 100% seguro pra você.',tipo:'multi',
+   opts:[{v:'cancer',lb:'Câncer (em tratamento ou histórico recente)'},{v:'autoimune',lb:'Doença autoimune (lúpus, artrite, Hashimoto...)'},{v:'cardiaco',lb:'Doença cardíaca ou pressão alta diagnosticada'},{v:'diabetes',lb:'Diabetes tipo 1 ou 2'},{v:'renal',lb:'Problema renal ou hepático'},{v:'nenhum',lb:'Nenhuma das acima'}]},
+  {id:'sf2',q:'Usa algum remédio todo dia?',hi:'Alguns suplementos interagem com medicamentos, precisamos saber.',tipo:'multi',
+   opts:[{v:'anticoag',lb:'Anticoagulante (warfarina, AAS, rivaroxabana)'},{v:'antidep',lb:'Antidepressivo ou ansiolítico'},{v:'imunosupr',lb:'Imunossupressor'},{v:'hormonio',lb:'Reposição hormonal ou contraceptivo'},{v:'nenhum',lb:'Não uso remédio contínuo'}]},
+  {id:'sf3',q:'Tem alergia ou intolerância alimentar?',hi:'Alguns suplementos contêm glúten, soja ou derivados de leite.',tipo:'multi',
+   opts:[{v:'gluten',lb:'Glúten ou doença celíaca'},{v:'lactose',lb:'Lactose ou proteína do leite'},{v:'soja',lb:'Soja'},{v:'peixe',lb:'Peixe ou frutos do mar'},{v:'nenhum',lb:'Sem alergias conhecidas'}]}
+];
+
+// ── BLOCO 3, SINAIS DO CORPO (gerado dinamicamente por sexo) ──
+function getB3(){
+  var q=[];
+  q.push({id:'b3_peso',q:'Qual é a sua relação com peso e gordura corporal?',hi:'Isso direciona para suplementos metabólicos e hormonais específicos.',tipo:'single',
+    opts:[{v:'perder',lb:'Quero emagrecer e tenho muita dificuldade mesmo me esforçando'},{v:'acumulo',lb:'Acumulo gordura fácil, principalmente na barriga'},{v:'manter',lb:'Consigo manter, mas sinto o metabolismo mais lento'},{v:'ganhar',lb:'Quero ganhar massa muscular'},{v:'ok',lb:'Estou satisfeito(a) com minha composição'}]});
+  q.push({id:'b3_doce',q:'Como é a sua relação com doce e carboidrato?',hi:'Fissura intensa por doce pode indicar disbiose, resistência à insulina ou déficit de serotonina, não é falta de força de vontade.',tipo:'single',
+    opts:[{v:'compulsao',lb:'Desespero por doce, como e não consigo parar'},{v:'frequente',lb:'Como muito doce e me arrependo depois'},{v:'pm',lb:'A fissura aparece mais à noite ou no período pré-menstrual'},{v:'modero',lb:'Como doce, mas consigo moderar tranquilamente'},{v:'nao',lb:'Não tenho fissura por doce'}]});
+  q.push({id:'b3_intestino',q:'Como está seu intestino no dia a dia?',hi:'Intestino desequilibrado afeta imunidade, humor, pele, hormônios e até foco, é o segundo cérebro.',tipo:'single',
+    opts:[{v:'preso',lb:'Preso, 2 ou mais dias sem ir ao banheiro'},{v:'solto',lb:'Urgência frequente, diarreia ou fezes soltas'},{v:'alterna',lb:'Alternância, ora preso, ora solto'},{v:'inchaco',lb:'Inchaço e gases pesados após quase toda refeição'},{v:'ok',lb:'Funciona bem, sem grandes problemas'}]});
+  q.push({id:'b3_intest2',q:'Percebe que o que você come afeta como se sente?',hi:'Sensibilidade alimentar pode estar por trás de fadiga, névoa mental e inflamação crônica.',tipo:'single',
+    opts:[{v:'gluten_lac',lb:'Sim, glúten e laticínios me destroem'},{v:'acucar',lb:'Sim, açúcar e ultraprocessados pioram tudo'},{v:'sabe',lb:'Sei que tem relação, mas não identifico exatamente o quê'},{v:'nao',lb:'Não percebo relação clara com alimentação'}]});
+  q.push({id:'b3_candida',q:'Tem candidíase, infecções urinárias ou fúngicas com frequência?',hi:'Infecções recorrentes indicam disbiose intestinal e sistema imune comprometido.',tipo:'single',
+    opts:[{v:'freq',lb:'Sim, quase todo mês ou várias vezes ao ano'},{v:'ocas',lb:'Ocasionalmente, algumas vezes por ano'},{v:'hist',lb:'Tive antes, mas está controlado'},{v:'nao',lb:'Não tenho esse problema'}]});
+  if(isF()){
+    q.push({id:'b3_ciclo',q:'Como é o seu ciclo menstrual?',hi:'O ciclo revela o estado hormonal feminino. Fluxo intenso e TPM severa podem indicar dominância estrogênica.',tipo:'single',
+      opts:[{v:'regular',lb:'Regular e tranquilo, sem grandes sintomas'},{v:'tpm_intensa',lb:'TPM intensa, inchaço, irritação, choro fácil nos dias antes'},{v:'fluxo_intenso',lb:'Fluxo muito intenso, coágulos ou dura mais de 5 dias'},{v:'irregular',lb:'Ciclo irregular ou que some por meses'},{v:'menopausa',lb:'Estou na menopausa ou perimenopausa (fogachos, secura)'},{v:'nao_menstruo',lb:'Não menstruo (DIU hormonal, pós-menopausa ou outra razão)'}]});
+    q.push({id:'b3_libido_f',q:'Como está sua libido e energia sexual?',hi:'Baixa libido feminina frequentemente indica excesso de cortisol, déficit de testosterona livre ou dominância estrogênica.',tipo:'single',
+      opts:[{v:'baixa',lb:'Muito baixa, perdi completamente o interesse'},{v:'reduzida',lb:'Reduzida, bem menos do que gostaria'},{v:'ok',lb:'Estável, sem mudanças significativas'},{v:'skip',lb:'Prefiro não responder'}]});
+  }
+  if(isM()){
+    q.push({id:'b3_libido_m',q:'Como está sua libido, disposição e vitalidade?',hi:'Queda de libido e energia em homens pode indicar déficit de testosterona, zinco ou vitamina D.',tipo:'single',
+      opts:[{v:'baixa',lb:'Muito baixa, perdi o interesse e a disposição'},{v:'reduzida',lb:'Reduzida, menos do que tinha antes'},{v:'ok',lb:'Normal, sem mudanças significativas'},{v:'skip',lb:'Prefiro não responder'}]});
+    q.push({id:'b3_testo',q:'Você nota algum desses sinais nos últimos meses?',hi:'São sinais clássicos de queda hormonal masculina, testosterona, zinco ou vitamina D baixos.',tipo:'multi',
+      opts:[{v:'gordura_abd',lb:'Acúmulo de gordura na barriga sem mudar a dieta'},{v:'perda_massa',lb:'Perda de massa muscular mesmo treinando'},{v:'humor',lb:'Irritabilidade, mau humor ou apatia crescente'},{v:'nenhum',lb:'Não noto esses sinais'}]});
+  }
+  q.push({id:'b3_estresse',q:'Como está seu nível de estresse nos últimos 3 meses?',hi:'Estresse crônico eleva cortisol, que desequilibra praticamente todos os outros hormônios e dificulta a perda de peso.',tipo:'single',
+    opts:[{v:'alto',lb:'Muito alto, sensação constante de estar no limite'},{v:'mod',lb:'Moderado, estressado(a) a maior parte do tempo'},{v:'occ',lb:'Oscilante, vai e vem conforme as situações'},{v:'baixo',lb:'Baixo, consigo gerenciar bem'}]});
+  return q;
+}
+
+// ── QUEIXAS (primeira pessoa) ──
+// ── QUEIXAS (primeira pessoa, mais emocional) ──
+var Q1=[
+  {k:'energia',ic:'energy',l:'Me sinto cansado(a) mesmo dormindo',d:'Acordo sem disposição, energia cai no meio do dia'},
+  {k:'sono',ic:'moon',l:'Durmo mal ou acordo sem energia',d:'Demoro a adormecer, acordo no meio da noite'},
+  {k:'ansiedade',ic:'wave',l:'Ansiedade e cabeça que não para',d:'Tensão constante, aperto no peito, irritabilidade'},
+  {k:'foco',ic:'brain',l:'Foco zero, não consigo me concentrar',d:'Névoa mental, esqueço coisas, raciocínio lento'},
+  {k:'intestino',ic:'gut',l:'Intestino e digestão desregulados',d:'Inchaço, gases, irregularidade intestinal'},
+  {k:'articulacoes',ic:'bone',l:'Dores no corpo e articulações',d:'Rigidez, dores no joelho, coluna ou pescoço'},
+  {k:'metabolismo',ic:'scale',l:'Não consigo emagrecer ou manter o peso',d:'Metabolismo lento, gordura teimosa na barriga'},
+  {k:'pele',ic:'skin',l:'Cabelo caindo, pele seca ou unhas fracas',d:'Mudanças visíveis sem explicação clara'},
+  {k:'imunidade',ic:'sport',l:'Fico doente com frequência',d:'Gripes, infecções, candidíase, recuperação lenta'},
+  {k:'hormonal',ic:'flame',l:'Desequilíbrio hormonal',d:'TPM, libido baixa, variação de humor, andropausa'}
+];
+
+// ── PERGUNTAS ESPECÍFICAS (mantidas do original) ──
+var PQ={energia:[{id:'e1',q:'O cansaço é mais físico ou mental?',o:['Físico, corpo pesado, sem força','Mental, cabeça travada, sem motivação','Os dois juntos','Um cansaço que não melhora com descanso']},{id:'e2',q:'Quando o cansaço bate mais forte?',o:['Logo ao acordar, já levanto sem energia','Depois do almoço, queda súbita','No fim do dia, chego destruído(a)','É constante, o dia inteiro']},{id:'e3',q:'Sua energia depois de comer:',o:['Piora muito, sonolência pesada após as refeições','Piora com carboidratos, pão e massa me derrubam','Irregular, ora bem, ora péssima','Estável, comida não afeta minha energia']}],sono:[{id:'s1',q:'Qual é o seu maior problema com o sono?',o:['Demoro para adormecer, mente não desliga','Adormeço fácil mas acordo no meio da noite','Durmo a noite toda mas acordo exausto(a)','Acordo muito cedo e não volto a dormir']},{id:'s2',q:'Quando acorda no meio da noite, o que acontece?',o:['Mente dispara, fico pensando em tudo','Calor ou suor intenso','Preciso ir ao banheiro e não durmo mais','Olho pro teto sem conseguir desligar','Não costumo acordar no meio da noite']},{id:'s3',q:'Como você está ao acordar pela manhã?',o:['Exausto(a), preciso de café para funcionar','Atordoado(a), levo mais de 1h para me sentir presente','Razoável, mas pioro ao longo do dia','Descansado(a) quando durmo bem']}],ansiedade:[{id:'a1',q:'Como a ansiedade aparece no seu corpo?',o:['Aperto no peito ou falta de ar','Tensão no pescoço, ombros e mandíbula','Estômago embrulhado sob estresse','Pensamentos em loop, mente que não para']},{id:'a2',q:'Quando a ansiedade é mais intensa?',o:['Ao acordar, já levanto com sensação de aperto','À tarde, cansaço do dia se acumula','À noite, quando deito a mente acelera','É constante, o dia inteiro']},{id:'a3',q:'Consegue desacelerar quando quer descansar?',o:['Não, impossível desligar mesmo em férias','Com muita dificuldade','Às vezes, em períodos de estresse fica difícil','Sim, consigo descansar quando me proponho']}],foco:[{id:'c1',q:'Como a névoa mental aparece no dia a dia?',o:['Esqueço palavras no meio da frase','Entro num cômodo e não lembro o que ia fazer','Leio a mesma coisa 3x e não absorvo','Dificuldade de decidir coisas simples']},{id:'c2',q:'Sua produtividade mudou?',o:['Muito, o que resolvia em 1h hoje leva o dobro','Bastante, raciocínio visivelmente mais lento','Um pouco, noto em situações de pressão','Não, produtividade estável']},{id:'c3',q:'Quando a névoa mental é pior?',o:['Sempre, constante independente do sono','Depois do almoço, letargia pesada','Quando durmi mal, privação me apaga','Quando estresso, o estresse elimina meu foco']}],intestino:[{id:'i1',q:'Qual sintoma intestinal acontece mais?',o:['Inchaço após comer, barriga dura e estufada','Intestino preso, 2+ dias sem ir','Intestino solto, urgência frequente','Alternância, ora preso, ora solto']},{id:'i2',q:'Percebe relação entre o que come e como se sente?',o:['Sim, glúten e laticínios me destroem','Sim, açúcar e ultraprocessados pioram tudo','Sim, mas não identifico exatamente o que','Não percebo relação clara']},{id:'i3',q:'Outros sintomas que podem vir do intestino?',o:['Névoa mental e cansaço melhoram quando como melhor','Pele com acne ou dermatite que piora com a dieta','Infecções frequentes: gripes, candidíase','Não, sintomas isolados ao intestino']}],articulacoes:[{id:'ar1',q:'Onde as dores aparecem mais?',o:['Joelhos, ao subir escadas ou levantar','Coluna lombar, rigidez ao acordar ou sentar muito','Pescoço e ombros, tensão que vira dor','Mãos e pulsos, rigidez matinal']},{id:'ar2',q:'Como é a rigidez ao acordar?',o:['Intensa, mais de 30 min para me sentir solto(a)','Moderada, uns 15 min e passa com movimento','Leve, passa rápido mas dói após esforço','Não tenho rigidez matinal']},{id:'ar3',q:'O que piora as dores?',o:['Dias frios e úmidos','Ficar parado(a), fico travado(a) depois de horas sentado(a)','Exercício, dói bastante no dia seguinte','Estresse, percebo claramente que agrava']}],metabolismo:[{id:'m1',q:'Qual o maior desafio com peso e composição?',o:['Acumulo gordura facilmente, especialmente na barriga','Não consigo emagrecer mesmo com exercício e dieta','Perdi músculo e ganhei flacidez','Oscilo muito, emagreço e engordo em ciclos']},{id:'m2',q:'Como é sua relação com fome e saciedade?',o:['Fome constante por doce e carboidrato, parece compulsão','Como pouco mas engordo, metabolismo parece parado','Fico satisfeito(a) mas o peso não sai','Fome normal, mas o corpo responde diferente']},{id:'m3',q:'Você pratica atividade física?',o:['Sim, regularmente, mas não vejo resultado','Sim, às vezes, recuperação está mais difícil','Pouco ou raramente','Não pratico no momento']}],pele:[{id:'p1',q:'O que mais te incomoda em pele, cabelo ou unhas?',o:['Queda de cabelo intensa, acima do normal','Pele seca, sem brilho ou com manchas novas','Unhas quebrando fácil ou crescendo devagar','Vários desses juntos']},{id:'p2',q:'Se expõe ao sol com frequência?',o:['Muito pouca, fico em ambientes fechados','Alguma, mas trabalho muito fechado(a)','Moderada, algumas horas por semana','Bastante, estou ao ar livre com frequência']},{id:'p3',q:'Como está sua alimentação?',o:['Muita comida processada, fast food frequente','Irregular, como bem às vezes, mal outras','Razoável, poderia melhorar','Equilibrada, priorizo comida de verdade']}],imunidade:[{id:'im1',q:'Com que frequência fica doente?',o:['Muito, gripes ou infecções quase todo mês','Bastante, mais que a maioria ao meu redor','Normal, algumas vezes por ano','Raramente, meu sistema imune costuma ser forte']},{id:'im2',q:'Como é a recuperação após esforço físico intenso?',o:['Péssima, fico destruído(a) por dias','Lenta, preciso de muito mais tempo que antes','Razoável, um pouco mais devagar','Boa, me recupero bem']},{id:'im3',q:'Tem alergias, candidíase recorrente ou inflamações?',o:['Sim, candidíase ou infecções fúngicas com frequência','Sim, alergias sazonais ou alimentares','Sim, feridas que demoram para curar','Não']}],hormonal:[{id:'h1',q:'Quais sintomas hormonais você reconhece?',o:['Ondas de calor e suor noturno que me acordam','Variação de humor intensa, bem a irritado(a) em minutos','Libido baixa ou queda de motivação','TPM intensa, ciclo irregular, menopausa ou andropausa']},{id:'h2',q:'Como está seu humor nos últimos meses?',o:['Instável, choro à toa ou me irrito com coisas pequenas','Mais apático(a), perdi entusiasmo pelas coisas','Ansioso(a), sensação que algo ruim vai acontecer','Estável, mas não sou mais o(a) mesmo(a)']},{id:'h3',q:'Sua composição corporal mudou sem explicação?',o:['Perdi massa muscular mesmo me exercitando','Gordura foi para o abdômen sem comer mais','Corpo mais flácido, perdi tônus','Composição está estável']}]};
+
+var UQ=[
+  {id:'u1',q:'Como está a qualidade do seu sono?',o:['Péssima, acordo cansado(a) quase todos os dias','Ruim, irregular, com acordadas frequentes','Razoável, às vezes bem, às vezes mal','Boa, durmo bem na maioria das noites']},
+  {id:'u2',q:'Como está seu nível de estresse?',o:['Muito alto, sensação constante de estar no limite','Moderado, estressado(a) a maior parte do tempo','Leve, vai e vem, consigo gerenciar','Tranquilo(a), raros momentos de estresse']},
+  {id:'u3',q:'Como está sua alimentação?',o:['Muita comida processada, fast food frequente','Irregular, como bem às vezes, mal outras','Razoável, poderia melhorar bastante','Equilibrada, priorizo comida de verdade']},
+  {id:'u4',q:'Como é sua recuperação após esforços e noites mal dormidas?',o:['Muito lenta, fico destruído(a) por dias','Lenta, preciso de muito mais tempo que antes','Razoável, um pouco mais devagar','Boa, recupero bem']}
+];
+
+var PR={
+  energia:{l:'Energia',s:[
+    {n:'Coenzima Q10 200mg (Ubiquinol)',d:'1 cápsula de 200mg',h:'Manhã, com café da manhã',c:'Com refeição que contenha gordura (abacate, azeite, ovos). Ubiquinol tem absorção 8x maior que ubiquinona após os 35 anos.',r:'Déficit de ATP mitocondrial identificado. Ubiquinol é a forma ativa, não vale comprar ubiquinona se tiver mais de 35 anos.',p:'t',ci:[],marcas:[{nm:'Vitafor CoQ10 200mg',onde:'Amazon BR',pc:'R$89–120'},{nm:'Now Foods CoQ10 200mg',onde:'iHerb',pc:'R$95–130'},{nm:'Doctor Life CoQ10',onde:'Amazon BR',pc:'R$85–115'}]},
+    {n:'Vitamina D3 + K2',d:'5.000 UI de D3 + 100mcg de K2 MK-7',h:'Manhã, com café da manhã',c:'Com refeição gordurosa. K2 MK-7 (não MK-4), meia-vida de 3 dias vs 3 horas do MK-4.',r:'70% dos brasileiros têm deficiência de D3. Sem K2, o cálcio vai para artérias em vez de ossos.',p:'t',ci:['cancer'],marcas:[{nm:'Vitafor D3 + K2 5000UI',onde:'Amazon BR',pc:'R$45–70'},{nm:'Sundown D3 + K2',onde:'Amazon BR',pc:'R$40–65'},{nm:'Doctor Life D3 + K2',onde:'Amazon BR',pc:'R$42–68'}]},
+    {n:'Magnésio Malato',d:'400mg de magnésio elementar',h:'Noite, 30 min antes de dormir',c:'Com água. Evitar junto com cálcio (competem pela absorção). Malato = energia; Glicinato = sono.',r:'Magnésio malato potencializa o ciclo de Krebs, produção de energia celular direta.',p:'s',ci:[],marcas:[{nm:'Vitafor Magnésio Malato',onde:'Amazon BR',pc:'R$55–80'},{nm:'Now Foods Magnesium Malate',onde:'iHerb',pc:'R$60–90'},{nm:'Pro Corps Magnésio Malato',onde:'Amazon BR',pc:'R$50–75'}]}
+  ],e:['ferritina','vitamina D','hemograma completo','TSH','cortisol salivar']},
+  sono:{l:'Sono',s:[
+    {n:'Magnésio Glicinato',d:'400mg de magnésio elementar',h:'Noite, 1h antes de dormir',c:'Com água, em jejum ou com refeição leve. Não tomar junto com cálcio.',r:'Glicinato tem melhor absorção e efeito relaxante superior. Sem o efeito laxante do óxido ou citrato.',p:'t',ci:[],marcas:[{nm:'Vitafor Magnésio Bisglicinato',onde:'Amazon BR',pc:'R$60–85'},{nm:'Now Foods Magnesium Glycinate',onde:'iHerb',pc:'R$65–95'},{nm:'Doctor Life Magnésio Glicinato',onde:'Amazon BR',pc:'R$55–80'}]},
+    {n:'Ashwagandha KSM-66',d:'300mg do extrato padronizado',h:'Noite, com jantar',c:'Com refeição. KSM-66 é o único extrato com ensaios clínicos robustos. Evitar versões genéricas.',r:'Reduz cortisol em até 30% em 8 semanas. Melhora profundidade do sono sem causar dependência.',p:'t',ci:['autoimune','cancer'],marcas:[{nm:'Vitafor Ashwagandha KSM-66',onde:'Amazon BR',pc:'R$70–100'},{nm:'Now Foods Ashwagandha KSM-66',onde:'iHerb',pc:'R$75–110'},{nm:'Doctor Life Ashwagandha',onde:'Amazon BR',pc:'R$65–95'}]},
+    {n:'L-Teanina',d:'200mg',h:'Noite, 30 min antes de dormir',c:'Em jejum ou com água. Pode combinar com magnésio glicinato no mesmo horário.',r:'Aumenta ondas alfa cerebrais, relaxa sem sedar e sem risco de dependência.',p:'s',ci:['antidep'],marcas:[{nm:'Now Foods L-Theanine 200mg',onde:'iHerb',pc:'R$45–70'},{nm:'Vitafor L-Teanina',onde:'Amazon BR',pc:'R$50–75'},{nm:'Sundown L-Teanina',onde:'Amazon BR',pc:'R$40–65'}]}
+  ],e:['cortisol salivar noturno','vitamina D','TSH','ferritina']},
+  ansiedade:{l:'Equilíbrio',s:[
+    {n:'Ashwagandha KSM-66',d:'300mg do extrato padronizado',h:'Noite, com jantar',c:'Com refeição. Resultado visível após 4–8 semanas de uso consistente.',r:'Adaptógeno com maior evidência para redução de cortisol e ansiedade generalizada.',p:'t',ci:['autoimune','cancer'],marcas:[{nm:'Vitafor Ashwagandha KSM-66',onde:'Amazon BR',pc:'R$70–100'},{nm:'Now Foods Ashwagandha KSM-66',onde:'iHerb',pc:'R$75–110'},{nm:'Doctor Life Ashwagandha',onde:'Amazon BR',pc:'R$65–95'}]},
+    {n:'Magnésio Glicinato',d:'400mg de magnésio elementar',h:'Noite, 1h antes de dormir',c:'Com água. Deficiência de magnésio amplifica diretamente excitabilidade neural.',r:'Cofator do GABA e serotonina. Deficiência diretamente ligada à ansiedade, epidemia silenciosa.',p:'t',ci:[],marcas:[{nm:'Vitafor Magnésio Bisglicinato',onde:'Amazon BR',pc:'R$60–85'},{nm:'Now Foods Magnesium Glycinate',onde:'iHerb',pc:'R$65–95'},{nm:'Doctor Life Mag Glicinato',onde:'Amazon BR',pc:'R$55–80'}]},
+    {n:'Vitamina B6 (P5P)',d:'50mg, forma ativa P5P',h:'Manhã, com café da manhã',c:'Com refeição. Usar a forma P5P (piridoxal-5-fosfato), muito superior à B6 comum que precisa de conversão hepática.',r:'Cofator essencial da síntese de GABA e serotonina. P5P já vem na forma ativa.',p:'s',ci:[],marcas:[{nm:'Now Foods P-5-P 50mg',onde:'iHerb',pc:'R$35–55'},{nm:'Vitafor Vitamina B6 P5P',onde:'Amazon BR',pc:'R$40–60'},{nm:'Solgar P-5-P',onde:'iHerb',pc:'R$50–75'}]}
+  ],e:['cortisol salivar','vitamina B12','zinco sérico','magnésio eritrocitário']},
+  foco:{l:'Foco',s:[
+    {n:"Lion's Mane (Juba-de-Leão) 500mg",d:'500mg (mínimo 30% beta-glucanas)',h:'Manhã, em jejum ou com café',c:'Pode tomar com água. Resultados aparecem após 4–6 semanas. Não tem efeito imediato, é neuroprotetor.',r:'Único fungo com evidência para estimular NGF (fator de crescimento neural) e neurogênese real.',p:'t',ci:['autoimune'],marcas:[{nm:'Real Mushrooms Lions Mane',onde:'iHerb',pc:'R$120–160'},{nm:'Vitafor Juba de Leão',onde:'Amazon BR',pc:'R$90–130'},{nm:'FunghiClin Lions Mane',onde:'Amazon BR',pc:'R$85–120'}]},
+    {n:'Bacopa Monnieri',d:'300mg (45% bacosídeos)',h:'Com almoço ou jantar',c:'Sempre com refeição gordurosa, bacosídeos são lipossolúveis. Leve sonolência no início é normal.',r:'Melhora consolidação de memória e velocidade de processamento em 8–12 semanas.',p:'t',ci:[],marcas:[{nm:'Now Foods Bacopa 300mg',onde:'iHerb',pc:'R$50–80'},{nm:'Vitafor Bacopa Monnieri',onde:'Amazon BR',pc:'R$55–85'},{nm:'Himalaya Bacopa',onde:'iHerb',pc:'R$45–70'}]},
+    {n:'Ômega-3 2g EPA+DHA',d:'Mínimo 2g combinados de EPA+DHA',h:'Almoço, com refeição',c:'Com refeição gordurosa. Guardar na geladeira após aberto para evitar ranço.',r:'DHA é componente estrutural dos neurônios. Déficit compromete diretamente foco e velocidade de raciocínio.',p:'s',ci:['anticoag'],marcas:[{nm:'Vitafor Ômega-3 TG',onde:'Amazon BR',pc:'R$80–120'},{nm:'Now Foods Ultra Omega-3',onde:'iHerb',pc:'R$90–130'},{nm:'Doctor Life Ômega-3',onde:'Amazon BR',pc:'R$75–110'}]}
+  ],e:['vitamina B12','homocisteína','TSH','cortisol salivar']},
+  intestino:{l:'Intestino',s:[
+    {n:'Probiótico 50 bilhões UFC',d:'1 cápsula (50 bilhões UFC, mínimo 10 cepas)',h:'Manhã, em jejum, 30 min antes do café',c:'Com água fria. Nunca com líquido quente. Guardar na geladeira após aberto.',r:'Cepas prioritárias: L. rhamnosus GG, L. acidophilus, B. longum. 50 bilhões é a dose terapêutica mínima.',p:'t',ci:[],marcas:[{nm:'Vitafor Probiotics 50 Bilhões',onde:'Amazon BR',pc:'R$80–120'},{nm:'Now Foods Probiotic-10 50 Billion',onde:'iHerb',pc:'R$90–130'},{nm:'Doctor Life Probio 50B',onde:'Amazon BR',pc:'R$75–110'}]},
+    {n:'L-Glutamina',d:'5g em pó',h:'À noite, antes de dormir em jejum',c:'Dissolver em água fria ou temperatura ambiente. Principal combustível das células intestinais.',r:'Repara permeabilidade intestinal (leaky gut) e tight junctions danificadas. Resultado em 4–8 semanas.',p:'t',ci:['cancer'],marcas:[{nm:'Growth Supplements Glutamina',onde:'Amazon BR',pc:'R$40–60'},{nm:'Max Titanium Glutamina',onde:'Amazon BR',pc:'R$38–58'},{nm:'Dux Nutrition Glutamina',onde:'Amazon BR',pc:'R$42–65'}]},
+    {n:'Zinco Bisglicinato 30mg',d:'30mg de zinco elementar',h:'Manhã, com café da manhã',c:'Com refeição. Não tomar junto com ferro ou cálcio (competição de absorção).',r:'Zinco bisglicinato tem absorção 43% maior que sulfato de zinco. Essencial para barreira intestinal.',p:'s',ci:['autoimune'],marcas:[{nm:'Vitafor Zinco Bisglicinato',onde:'Amazon BR',pc:'R$35–55'},{nm:'Doctor Life Zinco Bis',onde:'Amazon BR',pc:'R$32–50'},{nm:'Now Foods Zinc Glycinate',onde:'iHerb',pc:'R$40–60'}]}
+  ],e:['calprotectina fecal','PCR ultrassensível','vitamina D','zinco sérico']},
+  metabolismo:{l:'Metabolismo',s:[
+    {n:'Berberina',d:'500mg',h:'2x ao dia, com almoço e jantar',c:'Sempre com refeição. Começar com 1x ao dia por 1 semana para adaptação intestinal. Pode causar desconforto leve no início.',r:'Evidência comparável à metformina para resistência insulínica. Reduz fissura por doce e acúmulo abdominal.',p:'t',ci:['diabetes'],marcas:[{nm:'Doctor Life Berberina 500mg',onde:'Amazon BR',pc:'R$80–120'},{nm:'Now Foods Berberine',onde:'iHerb',pc:'R$90–130'},{nm:'Vitafor Berberina',onde:'Amazon BR',pc:'R$85–125'}]},
+    {n:'Cromo Picolinato',d:'200mcg',h:'Com a maior refeição do dia',c:'Com refeição principal. Reduz compulsão por doce em 4–6 semanas de uso consistente.',r:'Melhora sinalização da insulina, reduz compulsão por carboidratos diretamente.',p:'t',ci:[],marcas:[{nm:'Now Foods Chromium Picolinate',onde:'iHerb',pc:'R$20–35'},{nm:'Vitafor Cromo Picolinato',onde:'Amazon BR',pc:'R$25–40'},{nm:'Sundown Cromo 200mcg',onde:'Amazon BR',pc:'R$20–32'}]},
+    {n:'EGCG (Extrato de Chá Verde)',d:'400mg de EGCG padronizado',h:'Manhã, 2h longe do café',c:'Com água, em jejum ou antes do treino. Evitar após as 16h (estimulante).',r:'Potencializa termogênese e oxidação de gordura. Contém cafeína, evitar em ansiedade diagnosticada.',p:'s',ci:['antidep'],marcas:[{nm:'Now Foods Green Tea Extract',onde:'iHerb',pc:'R$40–65'},{nm:'Doctor Life EGCG',onde:'Amazon BR',pc:'R$45–70'},{nm:'Vitafor Chá Verde Extrato',onde:'Amazon BR',pc:'R$40–60'}]}
+  ],e:['glicemia jejum','insulina','HOMA-IR','hemoglobina glicada']},
+  hormonal:{l:'Equilíbrio Hormonal',s:[
+    {n:'DIM (Diindolilmetano)',d:'200mg',h:'Com almoço ou jantar',c:'Sempre com refeição gordurosa, lipossolúvel. Favorece a via 2-OH de metabolização do estrogênio.',r:'Indicado em dominância estrogênica: fluxo intenso, TPM severa, inchaço. Remove excesso de estrogênio pela via protetora.',p:'t',ci:['cancer'],marcas:[{nm:'Now Foods DIM 200mg',onde:'iHerb',pc:'R$65–95'},{nm:'Doctor Life DIM',onde:'Amazon BR',pc:'R$70–100'},{nm:'Vitafor DIM Complexo',onde:'Amazon BR',pc:'R$65–95'}]},
+    {n:'Magnésio Glicinato',d:'400mg de magnésio elementar',h:'Noite, 1h antes de dormir',c:'Com água. Efeito na TPM é percebido após 2–3 ciclos de uso consistente.',r:'Reduz cólicas, irritabilidade e inchaço da TPM. Deficiência amplifica todos os sintomas hormonais.',p:'t',ci:[],marcas:[{nm:'Vitafor Magnésio Bisglicinato',onde:'Amazon BR',pc:'R$60–85'},{nm:'Now Foods Magnesium Glycinate',onde:'iHerb',pc:'R$65–95'},{nm:'Doctor Life Mag Glicinato',onde:'Amazon BR',pc:'R$55–80'}]},
+    {n:'Vitex Agnus-Castus',d:'400mg do extrato padronizado',h:'Manhã, sempre no mesmo horário',c:'Em jejum ou com café. Usar por mínimo 3 ciclos para avaliar. Não usar com contraceptivos hormonais.',r:'Regula eixo LH/prolactina. Para TPM intensa, irregularidade e ciclos anovulatórios.',p:'s',ci:['cancer','hormonio'],marcas:[{nm:'Now Foods Vitex 400mg',onde:'iHerb',pc:'R$45–70'},{nm:'Vitafor Vitex',onde:'Amazon BR',pc:'R$50–75'},{nm:'Doctor Life Vitex',onde:'Amazon BR',pc:'R$45–70'}]}
+  ],e:['estradiol','progesterona','FSH','LH','DHEA-S','testosterona livre']},
+  imunidade:{l:'Imunidade',s:[
+    {n:'Vitamina D3 + K2',d:'5.000 UI de D3 + 100mcg K2 MK-7',h:'Manhã, com café da manhã',c:'Com refeição gordurosa. K2 MK-7 tem meia-vida de 3 dias, superior ao MK-4.',r:'Vitamina D regula mais de 2.000 genes. Deficiência compromete linfócitos T e NK.',p:'t',ci:['cancer'],marcas:[{nm:'Vitafor D3 + K2 5000UI',onde:'Amazon BR',pc:'R$45–70'},{nm:'Now Foods D3 + K2',onde:'iHerb',pc:'R$50–75'},{nm:'Doctor Life D3 + K2',onde:'Amazon BR',pc:'R$42–65'}]},
+    {n:'Vitamina C Lipossomial',d:'1.000mg',h:'Manhã, com café da manhã',c:'Com ou sem refeição. Forma lipossomial não causa desconforto gástrico.',r:'Absorção 3–5x superior à vitamina C comum. Mantém níveis plasmáticos por mais tempo.',p:'t',ci:[],marcas:[{nm:'Vitafor Vitamina C Lipossomial',onde:'Amazon BR',pc:'R$75–110'},{nm:'LipoC, Doctor Life',onde:'Amazon BR',pc:'R$80–120'},{nm:'Now Foods Liposomal Vitamin C',onde:'iHerb',pc:'R$85–125'}]},
+    {n:'Zinco Bisglicinato 30mg',d:'30mg de zinco elementar',h:'Manhã, com café da manhã',c:'Com refeição. Não tomar com ferro ou cálcio no mesmo horário.',r:'Cofator de mais de 300 enzimas. Essencial para maturação de linfócitos T.',p:'s',ci:['autoimune'],marcas:[{nm:'Vitafor Zinco Bisglicinato',onde:'Amazon BR',pc:'R$35–55'},{nm:'Doctor Life Zinco Bis',onde:'Amazon BR',pc:'R$32–50'},{nm:'Now Foods Zinc Glycinate',onde:'iHerb',pc:'R$40–60'}]}
+  ],e:['vitamina D','zinco sérico','ferritina','vitamina B12']},
+  pele:{l:'Pele & Cabelo',s:[
+    {n:'Colágeno Verisol',d:'10g em pó',h:'Manhã, em jejum',c:'Dissolver em água ou suco. Em jejum para melhor absorção. Verisol é a cepa com ensaios clínicos específicos.',r:'Cepa Verisol aumenta pro-colágeno I em 65% e fibras de elastina em 18% em 4 semanas, única com evidência para cabelo.',p:'t',ci:[],marcas:[{nm:'Vitafor Colágeno Verisol',onde:'Amazon BR',pc:'R$70–110'},{nm:'Puravida Collagen Verisol',onde:'Amazon BR',pc:'R$75–120'},{nm:'Integral Médica Colágeno Verisol',onde:'Amazon BR',pc:'R$65–100'}]},
+    {n:'Biotina',d:'5mg (5.000mcg)',h:'Manhã, com café da manhã',c:'Com refeição. Atenção: biotina acima de 5mg interfere nos exames de tireoide, avisar seu médico.',r:'Deficiência de biotina é a principal causa nutricional de queda de cabelo e unhas fracas. Resultado em 3–4 meses.',p:'t',ci:[],marcas:[{nm:'Now Foods Biotin 5000mcg',onde:'iHerb',pc:'R$25–40'},{nm:'Vitafor Biotina 5000mcg',onde:'Amazon BR',pc:'R$28–45'},{nm:'Sundown Biotina 5000mcg',onde:'Amazon BR',pc:'R$22–38'}]},
+    {n:'Ômega-3 2g EPA+DHA',d:'Mínimo 2g combinados EPA+DHA',h:'Almoço, com refeição',c:'Com refeição gordurosa. Guardar na geladeira após aberto para evitar oxidação.',r:'Essencial para barreira cutânea e hidratação. Déficit causa ressecamento, acne e envelhecimento precoce.',p:'s',ci:['anticoag'],marcas:[{nm:'Vitafor Ômega-3 TG',onde:'Amazon BR',pc:'R$80–120'},{nm:'Now Foods Ultra Omega-3',onde:'iHerb',pc:'R$90–130'},{nm:'Doctor Life Ômega-3',onde:'Amazon BR',pc:'R$75–110'}]}
+  ],e:['vitamina D','zinco sérico','ferritina','TSH']},
+  articulacoes:{l:'Articulações',s:[
+    {n:'Colágeno Tipo II Não-Desnaturado (UC-II)',d:'40mg do extrato UC-II',h:'Manhã, em jejum estrito',c:'Em jejum estrito. Não misturar com outros colágenos no mesmo horário, mecanismo diferente.',r:'40mg de UC-II tem resposta imunológica específica para cartilagem, clinicamente superior ao Tipo I e III para articulações.',p:'t',ci:[],marcas:[{nm:'Vitafor Colágeno Tipo II UC-II',onde:'Amazon BR',pc:'R$65–100'},{nm:'Now Foods UC-II Joint Health',onde:'iHerb',pc:'R$70–110'},{nm:'Doctor Life UC-II 40mg',onde:'Amazon BR',pc:'R$62–95'}]},
+    {n:'Curcumina Fitossomada',d:'500mg do extrato fitossomado',h:'2x ao dia, com almoço e jantar',c:'Com refeição gordurosa. Usar forma fitossomada (Meriva ou BCM-95), absorção 29x maior que curcumina comum.',r:'Anti-inflamatório comparável ao ibuprofeno sem efeitos gástricos. Inibe COX-2 e NF-kB.',p:'t',ci:['anticoag'],marcas:[{nm:'Vitafor Curcumina Fitossomada',onde:'Amazon BR',pc:'R$80–120'},{nm:'Doctor Life Curcumina Meriva',onde:'Amazon BR',pc:'R$85–125'},{nm:'Now Foods Curcumin Phytosome',onde:'iHerb',pc:'R$90–135'}]},
+    {n:'Boswellia Serrata',d:'400mg (mínimo 65% ácido boswélico)',h:'Com almoço',c:'Com refeição. Complementa a curcumina com mecanismo anti-inflamatório diferente.',r:'Inibe leucotrieno B4, via inflamatória específica das articulações. Evidência sólida para osteoartrite.',p:'s',ci:[],marcas:[{nm:'Now Foods Boswellia',onde:'iHerb',pc:'R$50–80'},{nm:'Doctor Life Boswellia',onde:'Amazon BR',pc:'R$55–85'},{nm:'Vitafor Boswellia Serrata',onde:'Amazon BR',pc:'R$50–78'}]}
+  ],e:['PCR','VHS','ácido úrico','vitamina D']}
+};
+
+var TC={t:'tc',s:'ts',b:'tb'};
+var TL={t:'Base',s:'Suporte',b:'Boost'};
+var TOTAL=22;
+
+function stepNum(){
+  var b3len=getB3?getB3().length:6;
+  var n=0;
+  if(S_phase==='bl1')n=S_b1idx+1;
+  else if(S_phase==='bl2')n=B1.length+S_b2idx+1;
+  else if(S_phase==='bl3')n=B1.length+B2.length+S_b3idx+1;
+  else if(S_phase==='queixas')n=B1.length+B2.length+b3len+1;
+  else if(S_phase==='spec')n=B1.length+B2.length+b3len+1+S_specIdx;
+  return n;
+}
+function totalSteps(){
+  var b3len=getB3?getB3().length:6;
+  return B1.length+B2.length+b3len+4;
+}
+
+function mbarH(txt){
+  return '<div class="mb"><div class="mbw">'+mascot('focused',28,36)+'</div><span class="mbc">'+txt+'</span></div>';
+}
+
+function progH(){
+  var p=Math.min(98,Math.round((stepNum()/totalSteps())*100));
+  return '<div class="pg"><div class="pgm"><span class="pgl">Progresso</span><span class="pgf">'+p+'%</span></div><div class="pgt"><div class="pgb" style="width:'+p+'%"></div></div></div>';
+}
+
+function badgeH(phase){
+  var cfgs={
+    bl1:{dot:'b1c',lbl:'Bloco 1, Seu Perfil'},
+    bl2:{dot:'b2c',lbl:'Bloco 2, Saúde & Segurança'},
+    queixas:{dot:'b3c',lbl:'Bloco 3, Suas Queixas'},
+    spec:{dot:'b3c',lbl:'Aprofundando seu protocolo'}
+  };
+  var c=cfgs[phase]||cfgs.bl1;
+  return '<div class="bbg"><div class="bdt '+c.dot+'"></div><span class="bbl">'+c.lbl+'</span><span class="bbs">'+stepNum()+' / ~22</span></div>';
+}
+
+// ── SPLASH ──
+function showSplash(){
+  var avH='';
+  for(var i=0;i<_AV.length;i++)avH+='<img class="av" src="'+_AV[i]+'" alt=""/>';
+  var h='<div class="splash">';
+  h+='<div class="blob bl1"></div><div class="blob bl2"></div><div class="blob bl3"></div>';
+  h+='<div class="splash-top">';
+  h+='<div class="splash-logo">Supli <span class=\'ai\'>AI</span></div>';
+  h+='<div class="splash-pill"><span class="splash-pill-dot"></span>Protocolo personalizado com IA</div>';
+  h+='<div class="splash-mascot"><div class="splash-shadow msh"></div><div class="mfl">'+mascot('happy',180,225)+'</div></div>';
+  h+='<div class="splash-headline">Você está tomando os<br>suplementos <em>errados</em></div>';
+  h+='<div class="splash-sub">Em 2 minutos descobrimos exatamente<br>o que <b>seu corpo</b> precisa.</div>';
+  h+='<div class="splash-claim"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6.5" stroke="#40916C" stroke-width="1.2"/><path d="M4 7L6 9L10 5" stroke="#40916C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Baseado em evidências científicas e medicina funcional</div>';
+  h+='</div>';
+  h+='<div class="splash-bottom">';
+  h+='<div class="social-proof"><div class="avatars">'+avH+'</div><div class="proof-txt"><b>+12.400 pessoas</b> já descobriram seu protocolo</div></div>';
+  h+='<button class="splash-cta" onclick="showIntro()">Descobrir meu protocolo →</button>';
+  h+='<div class="splash-login">Já tem conta? <span>Entrar</span></div>';
+  h+='</div></div>';
+  document.getElementById('qz').innerHTML=h;
+}
+function showIntro(){
+  var h='<div class="hd">';
+  h+='<div class="logo">Supli <span class="ai">AI</span></div>';
+  h+='<div class="mwrp"><div class="msh"></div><div class="mfl">'+mascot('happy',90,115)+'</div></div>';
+  h+='<div class="htit">Vamos montar seu protocolo <em>personalizado</em></div>';
+  h+='<div class="hsub">3 blocos rápidos · ~3 minutos · respostas protegidas</div>';
+  h+='</div>';
+  h+='<div style="padding:1.25rem 1.25rem 0">';
+  h+='<div style="display:flex;flex-direction:column;gap:10px;margin-bottom:1rem">';
+  h+='<div style="display:flex;align-items:center;gap:10px"><div style="width:24px;height:24px;min-width:24px;background:#5B9BD5;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:white">1</div><span style="font-size:13px;color:#333"><strong>Seu perfil</strong>, sexo, idade, exercício</span></div>';
+  h+='<div style="display:flex;align-items:center;gap:10px"><div style="width:24px;height:24px;min-width:24px;background:#E24B4A;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:white">2</div><span style="font-size:13px;color:#333"><strong>Saúde & segurança</strong>, para filtrar o que não é certo pra você</span></div>';
+  h+='<div style="display:flex;align-items:center;gap:10px"><div style="width:24px;height:24px;min-width:24px;background:#2D6A4F;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:white">3</div><span style="font-size:13px;color:#333"><strong>O que você quer mudar</strong>, o protocolo toma forma aqui</span></div>';
+  h+='</div>';
+  h+='<div style="font-size:11px;color:var(--mu);text-align:center;padding-bottom:1rem">Suas respostas são usadas apenas para personalizar o protocolo. Dados protegidos.</div>';
+  h+='</div>';
+  h+='<div class="nav"><span></span><span class="nstp">~3 min · seguro</span><button class="nxt" onclick="nextBl1()">Começar →</button></div>';
+  document.getElementById('qz').innerHTML=h;
+  S_phase='intro';
+}
+
+// ── BLOCO 1 ──
+function showBl1(){
+  var q=B1[S_b1idx];
+  if(q.soF && isM()){if(S_b1idx<B1.length-1){S_b1idx++;showBl1();}else{S_phase='bl2';S_b2idx=0;showBl2();}return;}
+  var sv=S_b1ans[q.id];var optsH='';
+  if(q.tipo==='grid'){
+    optsH='<div class="og">';
+    for(var i=0;i<q.opts.length;i++){var o=q.opts[i];var sel=(sv===o.v)?' sel':'';optsH+='<button class="oc'+sel+'" onclick="pickBl1(\''+q.id+'\',\''+o.v+'\')"><span class="oe">'+o.em+'</span><span class="ol">'+o.lb+'</span></button>';}
+    optsH+='</div>';
+  } else {
+    optsH='<div class="opts">';
+    for(var i=0;i<q.opts.length;i++){var o=q.opts[i];var sel=(sv===o.v)?' sel':'';var st=sel?'border-color:#2D6A4F;background:#2D6A4F':'';optsH+='<button class="os'+sel+'" onclick="pickBl1(\''+q.id+'\',\''+o.v+'\')"><span class="om" style="'+st+'">'+(sel?CK:'')+'</span><span class="ot">'+o.lb+'</span></button>';}
+    optsH+='</div>';
+  }
+  var dis=(sv!==undefined&&sv!==null)?'':'disabled';
+  document.getElementById('qz').innerHTML=badgeH('bl1')+mbarH('Vou montar seu perfil primeiro.')+progH()+'<div class="bd"><div class="ey eyb">Bloco 1, Seu Perfil</div><div class="qt">'+q.q+'</div><div class="qh">'+q.hi+'</div>'+optsH+'</div><div class="nav"><button class="nbk" onclick="backBl1()">← Voltar</button><span class="nstp">'+stepNum()+' / ~22</span><button class="nxt" '+dis+' onclick="nextBl1()">Continuar →</button></div>';
+}
+function pickBl1(id,v){S_b1ans[id]=v;showBl1();setTimeout(function(){nextBl1();},380);}
+function nextBl1(){
+  if(S_phase==='intro'){S_phase='bl1';S_b1idx=0;showBl1();return;}
+  var q=B1[S_b1idx];
+  if(!q.soF||!isM()){if(S_b1ans[q.id]===undefined||S_b1ans[q.id]===null)return;}
+  if(S_b1idx<B1.length-1){S_b1idx++;showBl1();}
+  else{S_phase='bl2';S_b2idx=0;showBl2();}
+}
+function backBl1(){if(S_b1idx>0){S_b1idx--;showBl1();}else{S_phase='intro';showIntro();}}
+
+// ── BLOCO 2 ──
+function showBl2(){
+  var q=B2[S_b2idx];var sv=S_b2ans[q.id];var optsH='';var hasVal=false;
+  if(q.tipo==='multi'){
+    var vals=sv||[];hasVal=vals.length>0;
+    optsH='<div class="mp">+ pode marcar mais de uma</div><div class="opts">';
+    for(var i=0;i<q.opts.length;i++){var o=q.opts[i];var on=(vals.indexOf(o.v)>-1);var sel=on?' sel':'';var st=on?'border-color:#2D6A4F;background:#2D6A4F':'';optsH+='<button class="os'+sel+'" onclick="pickBl2Multi(\''+q.id+'\',\''+o.v+'\')"><span class="om" style="'+st+'">'+(on?CK:'')+'</span><span class="ot">'+o.lb+'</span></button>';}
+    optsH+='</div><div class="scnt">'+(vals.length?vals.length+' selecionada(s)':'Selecione pelo menos uma')+'</div>';
+  } else {
+    hasVal=(sv!==undefined&&sv!==null);
+    optsH='<div class="opts">';
+    for(var i=0;i<q.opts.length;i++){var o=q.opts[i];var sel=(sv===o.v)?' sel':'';var st=sel?'border-color:#2D6A4F;background:#2D6A4F':'';optsH+='<button class="os'+sel+'" onclick="pickBl2Single(\''+q.id+'\',\''+o.v+'\')"><span class="om" style="'+st+'">'+(sel?CK:'')+'</span><span class="ot">'+o.lb+'</span></button>';}
+    optsH+='</div>';
+  }
+  var dis=hasVal?'':'disabled';
+  var hint='Perguntas importantes para sua <strong>segurança</strong>.';
+  if(S_b2idx===B2.length-1)hint='Última pergunta do bloco de segurança, quase lá!';
+  document.getElementById('qz').innerHTML=badgeH('bl2')+mbarH(hint)+progH()+'<div class="bd"><div class="ey eyr">Bloco 2, Saúde & Segurança</div><div class="qt">'+q.q+'</div><div class="qh">'+q.hi+'</div>'+optsH+'</div><div class="nav"><button class="nbk" onclick="backBl2()">← Voltar</button><span class="nstp">'+stepNum()+' / ~22</span><button class="nxt" '+dis+' onclick="nextBl2()">Continuar →</button></div>';
+}
+function pickBl2Multi(id,v){if(!S_b2ans[id])S_b2ans[id]=[];if(v==='nenhum'){S_b2ans[id]=['nenhum'];}else{S_b2ans[id]=S_b2ans[id].filter(function(x){return x!=='nenhum';});var i=S_b2ans[id].indexOf(v);if(i>-1)S_b2ans[id].splice(i,1);else S_b2ans[id].push(v);}showBl2();}
+function pickBl2Single(id,v){S_b2ans[id]=v;showBl2();setTimeout(function(){nextBl2();},380);}
+function nextBl2(){var q=B2[S_b2idx];var sv=S_b2ans[q.id];if(!sv||(Array.isArray(sv)&&sv.length===0))return;if(S_b2idx<B2.length-1){S_b2idx++;showBl2();}else{S_phase='bl3';S_b3idx=0;showBl3();}}
+function backBl2(){if(S_b2idx>0){S_b2idx--;showBl2();}else{S_phase='bl1';S_b1idx=B1.length-1;showBl1();}}
+
+// ── BLOCO 3 ──
+function showBl3(){
+  var b3=getB3();if(S_b3idx>=b3.length){S_phase='queixas';showQueixas();return;}
+  var q=b3[S_b3idx];var sv=S_b3ans[q.id];var optsH='';var hasVal=false;
+  if(q.tipo==='multi'){var vals=sv||[];hasVal=vals.length>0;optsH='<div class="mp">+ pode marcar mais de uma</div><div class="opts">';for(var i=0;i<q.opts.length;i++){var o=q.opts[i];var on=(vals.indexOf(o.v)>-1);var sel=on?' sel':'';var st=on?'border-color:#2D6A4F;background:#2D6A4F':'';optsH+='<button class="os'+sel+'" onclick="pkB3M(\''+q.id+'\',\''+o.v+'\')">'+'<span class="om" style="'+st+'">'+(on?CK:'')+'</span><span class="ot">'+o.lb+'</span></button>';}optsH+='</div><div class="scnt">'+(vals.length?vals.length+' selecionada(s)':'Selecione pelo menos uma')+'</div>';}
+  else{hasVal=(sv!==undefined&&sv!==null);optsH='<div class="opts">';for(var i=0;i<q.opts.length;i++){var o=q.opts[i];var sel=(sv===o.v)?' sel':'';var st=sel?'border-color:#2D6A4F;background:#2D6A4F':'';optsH+='<button class="os'+sel+'" onclick="pkB3S(\''+q.id+'\',\''+o.v+'\')">'+'<span class="om" style="'+st+'">'+(sel?CK:'')+'</span><span class="ot">'+o.lb+'</span></button>';}optsH+='</div>';}
+  var dis=hasVal?'':'disabled';
+  var hints=['Essas respostas vão revelar padrões que a maioria não conecta.','Intestino, hormônios e peso estão sempre conversando.','Fissura por doce não é falta de força de vontade, é química.','Cada resposta deixa o protocolo mais preciso.'];
+  var hint=hints[S_b3idx%hints.length];
+  document.getElementById('qz').innerHTML=badgeH('bl3')+mbarH(hint)+progH()+'<div class="bd"><div class="ey eyr">Bloco 3, Sinais do Corpo</div><div class="qt">'+q.q+'</div><div class="qh">'+q.hi+'</div>'+optsH+'</div><div class="nav"><button class="nbk" onclick="backBl3()">← Voltar</button><span class="nstp">'+stepNum()+' / ~22</span><button class="nxt" '+dis+' onclick="nextBl3()">Continuar →</button></div>';
+}
+function pkB3M(id,v){if(!S_b3ans[id])S_b3ans[id]=[];if(v==='nenhum'){S_b3ans[id]=['nenhum'];}else{S_b3ans[id]=S_b3ans[id].filter(function(x){return x!=='nenhum';});var i=S_b3ans[id].indexOf(v);if(i>-1)S_b3ans[id].splice(i,1);else S_b3ans[id].push(v);}showBl3();}
+function pkB3S(id,v){S_b3ans[id]=v;showBl3();setTimeout(function(){nextBl3();},380);}
+function nextBl3(){var b3=getB3();var q=b3[S_b3idx];if(q){var sv=S_b3ans[q.id];if(q.tipo==='multi'){if(!sv||!sv.length)return;}else if(sv===undefined||sv===null)return;}if(S_b3idx<b3.length-1){S_b3idx++;showBl3();}else{S_phase='queixas';showQueixas();}}
+function backBl3(){if(S_b3idx>0){S_b3idx--;showBl3();}else{S_phase='bl2';S_b2idx=B2.length-1;showBl2();}}
+
+// ── QUEIXAS ──
+function showQueixas(){
+  S_phase='queixas';var opts='';
+  for(var i=0;i<Q1.length;i++){
+    var o=Q1[i];var on=(S_sel.indexOf(o.k)>-1);var sel=on?' sel':'';
+    opts+='<button class="om2'+sel+'" onclick="togQ1(\''+o.k+'\')">'
+      +'<span class="ock">'+(on?CK:'')+'</span>'
+      +'<span class="oib">'+(IC[o.ic]||'')+'</span>'
+      +'<span class="occ"><span class="olb">'+o.l+'</span><span class="ods">'+o.d+'</span></span>'
+      +'</button>';
+  }
+  var dis=S_sel.length?'':'disabled';
+  document.getElementById('qz').innerHTML=badgeH('queixas')+mbarH('Ótimo, a parte mais difícil passou. Agora o protocolo toma forma.')+progH()+'<div class="bd"><div class="ey eyg">Bloco 3, Suas Queixas</div><div class="qt">O que você mais quer mudar?</div><div class="qh">Pode marcar mais de uma, quanto mais honesto(a), mais preciso o protocolo.</div><div class="mp">+ pode marcar mais de uma opção</div><div class="opts">'+opts+'</div><div class="scnt">'+(S_sel.length?S_sel.length+' selecionada(s)':'Selecione pelo menos uma opção')+'</div></div><div class="nav"><button class="nbk" onclick="backQueixas()">← Voltar</button><span class="nstp">'+stepNum()+' / ~22</span><button class="nxt" '+dis+' onclick="nextQueixas()">Continuar →</button></div>';
+}
+function togQ1(k){var i=S_sel.indexOf(k);if(i>-1)S_sel.splice(i,1);else S_sel.push(k);showQueixas();}
+function nextQueixas(){if(!S_sel.length)return;buildSpec();S_phase='spec';showSpec();}
+function backQueixas(){S_phase='bl2';S_b2idx=B2.length-1;showBl2();}
+
+// ── SPEC QUESTIONS ──
+function buildSpec(){S_specFlow=[];for(var ki=0;ki<S_sel.length&&ki<2;ki++){var k=S_sel[ki];var qs=PQ[k]||[];for(var qi=0;qi<qs.length;qi++)S_specFlow.push({id:qs[qi].id,key:k,data:qs[qi]});}var ui=0;while(S_specFlow.length<9&&ui<UQ.length){S_specFlow.push({id:UQ[ui].id,data:UQ[ui]});ui++;}S_specFlow.push({t:'em'});S_specIdx=0;}
+
+function showSpec(){
+  var step=S_specFlow[S_specIdx];if(!step||step.t==='em'){S_phase='email';showEmail();return;}
+  var q=step.data;var sv=S_specAns[step.id];
+  var chip=step.key&&PR[step.key]?'<div class="chip">'+PR[step.key].l+'</div>':'';
+  var opts='<div class="opts">';
+  for(var i=0;i<q.o.length;i++){var on=(sv===i);var sel=on?' sel':'';var st=on?'border-color:#2D6A4F;background:#2D6A4F':'';opts+='<button class="os'+sel+'" onclick="pkSpec('+i+',\''+step.id+'\')">'+'<span class="om" style="'+st+'">'+(on?CK:'')+'</span><span class="ot">'+q.o[i]+'</span></button>';}
+  opts+='</div>';
+  var dis=(sv!==undefined&&sv!==null)?'':'disabled';
+  document.getElementById('qz').innerHTML=badgeH('spec')+mbarH('Cada detalhe deixa o protocolo mais preciso.')+progH()+'<div class="bd"><div class="ey eyg">Aprofundando</div>'+chip+'<div class="qt">'+q.q+'</div>'+opts+'</div><div class="nav"><button class="nbk" onclick="backSpec()">← Voltar</button><span class="nstp">'+stepNum()+' / ~22</span><button class="nxt" '+dis+' onclick="nextSpec()">Continuar →</button></div>';
+}
+function pkSpec(i,id){S_specAns[id]=i;showSpec();setTimeout(function(){nextSpec();},380);}
+function nextSpec(){var step=S_specFlow[S_specIdx];if(!step||step.t==='em'){S_phase='email';showEmail();return;}var sv=S_specAns[step.id];if(sv===undefined||sv===null)return;S_specIdx++;if(S_specIdx>=S_specFlow.length){S_phase='email';showEmail();return;}var nx=S_specFlow[S_specIdx];if(!nx||nx.t==='em'){S_phase='email';showEmail();return;}showSpec();}
+function backSpec(){if(S_specIdx>0){S_specIdx--;showSpec();}else{S_phase='queixas';showQueixas();}}
+
+// ── EMAIL ──
+function showEmail(){
+  S_phase='email';
+  document.getElementById('qz').innerHTML=
+    mbarH('Identificação, um passo para revelar o que encontramos.')+
+    '<div class="pg"><div class="pgm"><span class="pgl">Quase pronto</span><span class="pgf">98%</span></div><div class="pgt"><div class="pgb" style="width:98%"></div></div></div>'+
+    '<div class="escr">'+
+    '<div style="position:relative;text-align:center;padding:.75rem 0 .25rem;overflow:hidden">'+
+    '<div style="position:absolute;top:0;left:0;right:0;height:100%;pointer-events:none;overflow:hidden">'+
+    '<svg width="100%" height="80" viewBox="0 0 320 80" fill="none" style="position:absolute;top:0;left:0">'+
+    '<circle cx="30" cy="15" r="5" fill="#74C69D" opacity=".7"><animate attributeName="cy" values="15;55;15" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0;.7" dur="2.2s" repeatCount="indefinite"/></circle>'+
+    '<circle cx="70" cy="10" r="4" fill="#F0D090" opacity=".8"><animate attributeName="cy" values="10;60;10" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0;.8" dur="1.8s" repeatCount="indefinite"/></circle>'+
+    '<circle cx="120" cy="5" r="6" fill="#C8C4E8" opacity=".7"><animate attributeName="cy" values="5;65;5" dur="2.5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0;.7" dur="2.5s" repeatCount="indefinite"/></circle>'+
+    '<circle cx="180" cy="8" r="4" fill="#F0C4B0" opacity=".8"><animate attributeName="cy" values="8;60;8" dur="1.9s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0;.8" dur="1.9s" repeatCount="indefinite"/></circle>'+
+    '<circle cx="240" cy="12" r="5" fill="#74C69D" opacity=".6"><animate attributeName="cy" values="12;58;12" dur="2.3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0;.6" dur="2.3s" repeatCount="indefinite"/></circle>'+
+    '<circle cx="290" cy="6" r="4" fill="#F0D090" opacity=".75"><animate attributeName="cy" values="6;62;6" dur="2.0s" repeatCount="indefinite"/><animate attributeName="opacity" values=".75;0;.75" dur="2.0s" repeatCount="indefinite"/></circle>'+
+    '<rect x="50" y="20" width="7" height="7" rx="2" fill="#2D6A4F" opacity=".5" transform="rotate(30 54 24)"><animate attributeName="y" values="20;70;20" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0;.5" dur="2.4s" repeatCount="indefinite"/></rect>'+
+    '<rect x="150" y="15" width="6" height="6" rx="1" fill="#8B7FD4" opacity=".6" transform="rotate(45 153 18)"><animate attributeName="y" values="15;65;15" dur="2.1s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0;.6" dur="2.1s" repeatCount="indefinite"/></rect>'+
+    '<rect x="260" y="10" width="8" height="5" rx="2" fill="#F0D090" opacity=".55"><animate attributeName="y" values="10;60;10" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;0;.55" dur="2.6s" repeatCount="indefinite"/></rect>'+
+    '</svg></div>'+
+    '<div class="eiw" style="position:relative;z-index:2">'+MI+'</div>'+
+    '<div class="etit" style="position:relative;z-index:2;font-size:22px">Seu protocolo ficou pronto! <span style="display:inline-block;animation:mPump 1.2s ease-in-out infinite;transform-origin:center"><svg width="24" height="24" viewBox="0 0 32 32" fill="none"><defs><linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8B7FD4"/><stop offset="100%" stop-color="#74C69D"/></linearGradient></defs><path d="M8 16Q8 6 16 6Q24 6 24 16Z" fill="url(#cg1)"/><path d="M8 16Q8 26 16 26Q24 26 24 16Z" fill="#40916C"/><rect x="7" y="14.5" width="18" height="3" rx="1.5" fill="#0a1a0f"/><circle cx="7" cy="10" r="2" fill="#F0D090" opacity=".9"><animate attributeName="cx" values="7;3;7" dur="1.5s" repeatCount="indefinite"/><animate attributeName="cy" values="10;6;10" dur="1.5s" repeatCount="indefinite"/></circle><circle cx="25" cy="10" r="2" fill="#C8C4E8" opacity=".9"><animate attributeName="cx" values="25;29;25" dur="1.3s" repeatCount="indefinite"/><animate attributeName="cy" values="10;6;10" dur="1.3s" repeatCount="indefinite"/></circle><circle cx="16" cy="5" r="1.5" fill="#F0C4B0" opacity=".9"><animate attributeName="cy" values="5;1;5" dur="1.1s" repeatCount="indefinite"/></circle><circle cx="5" cy="18" r="1.5" fill="#74C69D" opacity=".8"><animate attributeName="cx" values="5;1;5" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="27" cy="18" r="1.5" fill="#F0D090" opacity=".8"><animate attributeName="cx" values="27;31;27" dur="1.4s" repeatCount="indefinite"/></circle></svg></span></div>'+
+    '<div class="esb" style="position:relative;z-index:2;font-size:13px;color:#555;line-height:1.6;margin-bottom:1.25rem">Descubra exatamente o que seu corpo precisa.<br>Insira seus dados para revelar o protocolo completo.</div>'+
+    '</div>'+
+    '<input class="inp" type="text" id="nm" placeholder="Seu primeiro nome"/>'+
+    '<input class="inp" type="email" id="em" placeholder="Seu melhor e-mail"/>'+
+    '<button class="bcta" onclick="subEmail()">Revelar meu protocolo →</button>'+
+    '<p class="prv">🔒 100% seguro · Dados protegidos · Sem spam</p>'+
+    '</div>';
+}
+function subEmail(){var n=document.getElementById('nm').value.trim();var e=document.getElementById('em').value.trim();if(!n){document.getElementById('nm').focus();return;}if(!e||e.indexOf('@')<0){document.getElementById('em').focus();return;}S_uname=n;showLoading();}
+
+// ── LOADING ──
+function showLoading(){
+  document.getElementById('qz').innerHTML=
+    '<div class="ldw">'+
+    '<div class="mfl" style="margin-bottom:1.25rem">'+mascot('focused',90,115)+'</div>'+
+    '<div class="ldl"></div>'+
+    '<div class="ldt">Analisando seu perfil...</div>'+
+    '<div class="lds">Aplicando filtros de segurança e montando<br>seu protocolo personalizado</div>'+
+    '</div>';
+  setTimeout(showDisclaimer,3000);
+}
+
+// ── RESULT LOGIC ──
+function getCIList(){
+  var ci=[];
+  var diag=S_b2ans['sf1']||[];var meds=S_b2ans['sf2']||[];var alerg=S_b2ans['sf3']||[];
+  var all=diag.concat(meds).concat(alerg);
+  for(var i=0;i<all.length;i++)if(all[i]!=='nenhum')ci.push(all[i]);
+  if(S_b1ans['pf4']==='grav')ci.push('grav');
+  if(S_b1ans['pf4']==='ama')ci.push('ama');
+  // Sinais do corpo B3
+  if(S_b3ans['b3_doce']==='compulsao'||S_b3ans['b3_doce']==='frequente')ci.push('resist_insulina');
+  if(S_b3ans['b3_candida']==='freq')ci.push('candida_freq');
+  if(S_b3ans['b3_ciclo']==='fluxo_intenso')ci.push('dom_estrogenica');
+  if(S_b3ans['b3_ciclo']==='menopausa')ci.push('menopausa');
+  var testo=S_b3ans['b3_testo']||[];
+  if(testo.indexOf('gordura_abd')>-1&&testo.indexOf('perda_massa')>-1)ci.push('queda_testo');
+  return ci;
+}
+function filterS(supps,ci){return supps.filter(function(s){if(!s.ci||!s.ci.length)return true;for(var i=0;i<s.ci.length;i++)if(ci.indexOf(s.ci[i])>-1)return false;return true;});}
+function getWarns(ci){
+  var w=[];
+  if(ci.indexOf('cancer')>-1)w.push('Histórico de câncer informado. Compostos com atividade estrogênica ou imunoestimulante foram removidos do seu protocolo. Converse com seu oncologista antes de iniciar qualquer suplementação.');
+  if(ci.indexOf('autoimune')>-1)w.push('Doença autoimune identificada. Adaptógenos como ashwagandha foram removidos, pois podem modular o sistema imune de forma imprevisível em condições autoimunes ativas. Converse com seu reumatologista.');
+  if(ci.indexOf('anticoag')>-1)w.push('Uso de anticoagulante identificado. Ômega-3 em doses altas e curcumina têm efeito antiagregante, podendo somar ao efeito do medicamento. Seu protocolo foi ajustado. Converse com seu médico antes de iniciar.');
+  if(ci.indexOf('antidep')>-1)w.push('Uso de antidepressivo ou ansiolítico identificado. Vitex pode interferir em vias dopaminérgicas e foi removido. L-teanina foi mantida em dose baixa, mas converse com seu psiquiatra antes de usar.');
+  if(ci.indexOf('imunosupr')>-1)w.push('Uso de imunossupressor identificado. Adaptógenos foram removidos por risco de modulação imune. Probióticos foram mantidos no protocolo, pois são geralmente seguros em imunossupressão leve a moderada, mas devem ser avaliados com seu médico se você for transplantado recente, neutropênico ou em UTI.');
+  if(ci.indexOf('grav')>-1||ci.indexOf('ama')>-1)w.push('Gravidez ou amamentação identificada. Vários compostos foram removidos por ausência de dados de segurança nesse período. Converse com seu obstetra antes de qualquer suplementação.');
+  if(ci.indexOf('renal')>-1)w.push('Problema renal ou hepático identificado. Magnésio em doses altas e vitamina C acima de 1g podem ser prejudiciais dependendo do estágio da doença. Seu protocolo foi ajustado. Avalie com seu nefrologista.');
+  if(ci.indexOf('dom_estrogenica')>-1)w.push('Padrão compatível com dominância estrogênica identificado com base no seu ciclo. DIM foi incluído para favorecer a via protetora de metabolização do estrogênio. Recomendamos confirmar com exames: estradiol, progesterona e FSH.');
+  if(ci.indexOf('resist_insulina')>-1)w.push('Padrão compatível com resistência à insulina identificado. Berberina e cromo foram priorizados para suporte metabólico. Recomendamos confirmar com: glicemia em jejum, insulina e HOMA-IR.');
+  if(ci.indexOf('candida_freq')>-1)w.push('Candidíase recorrente é sinal de disbiose intestinal. Probiótico de alta potência foi priorizado. Reduzir açúcar e álcool potencializa o resultado.');
+  if(ci.indexOf('queda_testo')>-1)w.push('Padrão compatível com queda de testosterona identificado. Zinco, vitamina D e ashwagandha foram priorizados. Recomendamos confirmar com: testosterona total, livre e SHBG.');
+  return w;
+}
+function gSup(ci){
+  var seen={},r=[];
+  // Prioridades baseadas em sinais B3
+  var extra=[];
+  if(ci.indexOf('dom_estrogenica')>-1||S_b3ans['b3_ciclo']==='tpm_intensa')extra.push('hormonal');
+  if(ci.indexOf('resist_insulina')>-1||S_b3ans['b3_peso']==='perder'||S_b3ans['b3_peso']==='acumulo')extra.push('metabolismo');
+  if(ci.indexOf('candida_freq')>-1||S_b3ans['b3_intestino']==='inchaco')extra.push('intestino');
+  if(ci.indexOf('queda_testo')>-1)extra.push('energia');
+  var allKeys=extra.concat(S_sel);
+  for(var ki=0;ki<allKeys.length;ki++){var k=allKeys[ki];var p=PR[k];if(!p)continue;var fs=filterS(p.s,ci);for(var si=0;si<fs.length&&r.length<6;si++){if(!seen[fs[si].n]){seen[fs[si].n]=1;r.push(fs[si]);}}if(r.length>=6)break;}
+  return r.slice(0,6);
+}
+function gSco(){var b={'Energia':62,'Foco':65,'Bem-estar':66,'Imunidade':68};var m={energia:{'Energia':-36},sono:{'Energia':-22,'Bem-estar':-18},ansiedade:{'Bem-estar':-38},foco:{'Foco':-38},intestino:{'Bem-estar':-28,'Imunidade':-18},articulacoes:{'Bem-estar':-32},metabolismo:{'Energia':-18},pele:{'Bem-estar':-20},imunidade:{'Imunidade':-36},hormonal:{'Bem-estar':-30,'Energia':-16}};for(var i=0;i<S_sel.length;i++){var mm=m[S_sel[i]]||{};for(var d in mm)if(b[d]!==undefined)b[d]=Math.max(10,b[d]+mm[d]);}return b;}
+
+// ── RESULT ──
+function showDisclaimer(){
+  document.getElementById('qz').innerHTML=
+    '<div class="disc-screen">'+
+    '<div class="disc-mascot">'+mascot('happy',80,102)+'</div>'+
+    '<div class="disc-badge">Antes de continuar</div>'+
+    '<div class="disc-title">Seu protocolo está<br>pronto!</div>'+
+    '<div class="disc-body">'+
+    '<div class="disc-item"><div class="disc-icon">✓</div><div class="disc-text">Os suplementos indicados são de <strong>venda livre</strong> — sem receita médica.</div></div>'+
+    '<div class="disc-item"><div class="disc-icon">✓</div><div class="disc-text">Este guia é <strong>educativo e informativo</strong>, não substitui avaliação médica.</div></div>'+
+    '<div class="disc-item"><div class="disc-icon">✓</div><div class="disc-text">Consulte um <strong>médico ou nutricionista</strong> antes de iniciar qualquer suplementação.</div></div>'+
+    '</div>'+
+    '<button class="disc-btn" onclick="showResult()">Entendi, ver meu protocolo →</button>'+
+    '<div class="disc-note">Ao continuar, você confirma que leu e entendeu estas informações.</div>'+
+    '</div>';
+}
+
+function showResult(){
+  var ci=getCIList();var sup=gSup(ci);var sco=gSco();var warns=getWarns(ci);var bdg=S_sel.map(function(k){return PR[k];}).filter(Boolean);var pri=PR[S_sel[0]]||PR.energia;var nm=S_uname;
+  var bdgH='';for(var i=0;i<bdg.length;i++)bdgH+='<span class="rb">'+bdg[i].l+'</span>';
+  var warnsH='';if(warns.length){warnsH='<div class="rs"><div class="rsl">Avisos de segurança</div>';for(var i=0;i<warns.length;i++)warnsH+='<div class="wbox">'+WI+'<p><strong>Atenção:</strong> '+warns[i]+'</p></div>';warnsH+='</div>';}
+  var scoH='';var sk=Object.keys(sco);for(var i=0;i<sk.length;i++){var k=sk[i];var v=sco[k];var c=v<35?'#E24B4A':v<55?'#F0A030':'#40916C';scoH+='<div class="sr"><span class="sl">'+k+'</span><div class="st"><div class="sb" id="sb'+k.replace(/ /g,'_')+'" style="width:0%;background:'+c+'"></div></div><span class="sv">'+v+'/100</span></div>';}
+  var suppH='';for(var i=0;i<sup.length;i++){
+    var s=sup[i];var n=(i<9?'0'+(i+1):''+(i+1));
+    var marcasH='';
+    if(s.marcas&&s.marcas.length){for(var mi=0;mi<s.marcas.length;mi++){var mk=s.marcas[mi];var lnk=mk.onde==='iHerb'?'https://www.iherb.com/search#query='+encodeURIComponent(mk.nm):'https://www.amazon.com.br/s?k='+encodeURIComponent(mk.nm);marcasH+='<div class="li-marca"><span class="lm-nome">'+mk.nm+'</span><span class="lm-info"><span class="lm-onde">'+mk.onde+'</span><span class="lm-pc">'+mk.pc+'</span><a href="'+lnk+'" target="_blank" class="lm-link">Ver →</a></span></div>';}}
+    suppH+='<div class="li">'
+      +'<div class="li-head"><div class="ln">'+n+'</div><div class="lb2"><div class="lnm">'+s.n+'</div><div class="ldo">'+s.d+'</div><div class="lwy">'+s.r+'</div></div><span class="ltg '+TC[s.p]+'">'+TL[s.p]+'</span></div>'
+      +'<div class="li-meta">'
+        +'<span class="li-tag lt-h">🕐 '+s.h+'</span>'
+        +'<span class="li-tag lt-c">💡 '+s.c.split('.')[0]+'</span>'
+      +'</div>'
+      +(marcasH?'<div class="li-marcas">'+marcasH+'</div>':'')
+      +'</div>';
+  }
+  var ctaItems=['Marca exata, dose e horário de cada suplemento','Scanner: fotografe qualquer suplemento e veja o VitaScore instantâneo','Cronograma diário: manhã, almoço e noite','O que NÃO combinar, interações que anulam o efeito','Envie seus exames após o pagamento para refinar o protocolo','Protocolo filtrado e ajustado para suas condições'];
+  var ctaH='';for(var i=0;i<ctaItems.length;i++)ctaH+='<div class="ci"><span class="cck"><svg viewBox="0 0 10 10" width="7" height="7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:block"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg></span><span>'+ctaItems[i]+'</span></div>';
+
+  // Insights dinâmicos baseados nos sinais do B3
+  var dynInsights=[];
+  if(S_b3ans['b3_doce']==='compulsao')dynInsights.push({c:'adr',t:'<strong>Fissura compulsiva por doce</strong>, padrão identificado. Pode indicar resistência à insulina ou disbiose. Berberina e cromo foram priorizados no protocolo.'});
+  if(S_b3ans['b3_ciclo']==='fluxo_intenso')dynInsights.push({c:'ada',t:'<strong>Fluxo menstrual muito intenso</strong>, sinal de possível dominância estrogênica. DIM foi incluído para favorecer a via protetora de metabolização do estrogênio.'});
+  if(S_b3ans['b3_ciclo']==='tpm_intensa')dynInsights.push({c:'ada',t:'<strong>TPM intensa</strong> com irritabilidade e inchaço, sugere desequilíbrio LH/progesterona. Magnésio e Vitex foram priorizados.'});
+  if(S_b3ans['b3_candida']==='freq')dynInsights.push({c:'ada',t:'<strong>Candidíase recorrente</strong> é sinal claro de disbiose intestinal. Seu microbioma precisa de atenção urgente. Probiótico 50bi UFC e zinco foram priorizados.'});
+  if(S_b3ans['b3_intestino']==='inchaco')dynInsights.push({c:'ada',t:'<strong>Inchaço após quase toda refeição</strong> pode indicar permeabilidade intestinal (leaky gut). Glutamina e probiótico foram incluídos.'});
+  var testo2=S_b3ans['b3_testo']||[];
+  if(testo2.indexOf('gordura_abd')>-1&&testo2.indexOf('perda_massa')>-1)dynInsights.push({c:'adr',t:'<strong>Perda de massa + acúmulo abdominal</strong> é padrão clássico de queda de testosterona em homens. Zinco, vitamina D e ashwagandha foram priorizados.'});
+  if(!dynInsights.length){dynInsights.push({c:'adg',t:'Suas respostas revelaram padrões consistentes com déficits nutricionais e desequilíbrios hormonais tratáveis.'},{c:'ada',t:'Cortisol, microbioma e déficits de nutrientes agem em cascata, atacar um melhora os outros.'},{c:'adg',t:'Com o protocolo certo, melhoras são percebidas em 3 a 8 semanas.'});}
+  var dynH='';for(var i=0;i<dynInsights.length;i++)dynH+='<div class="ar"><span class="ad '+dynInsights[i].c+'"></span><span class="at">'+dynInsights[i].t+'</span></div>';
+
+  var h='<div class="rms"><div class="mwrp" style="margin-bottom:.5rem"><div class="msh"></div><div class="mfl">'+mascot('celebrating',90,115)+'</div></div><div class="rco">🧬 Protocolo pronto</div></div>'+
+  '<div class="rs"><div class="rbdg">'+bdgH+'</div><div class="rtt">'+(nm?nm+', seu corpo':'Seu corpo')+' estava pedindo socorro — <em>e agora tem resposta</em></div><div class="rd">A IA identificou <strong>'+S_sel.length+'</strong> área(s) com déficit real. O que você vai ver abaixo é o protocolo exato de suplementos — com a marca certa, a dose correta e o horário que faz diferença. A maioria das pessoas nunca soube disso.</div></div>'+'<div style="padding:.75rem 1.1rem;background:#FFF8E6;border-bottom:1.5px solid #F0C060;display:flex;gap:8px;align-items:flex-start"><span style="font-size:14px;flex-shrink:0">&#9877;&#65039;</span><p style="font-size:11px;color:#7A4A00;line-height:1.6"><strong>Indicação baseada em IA.</strong> Não substitui consulta médica ou nutricional. Converse com um profissional de saúde antes de iniciar qualquer suplementação.</p></div>'+
+  warnsH+
+  '<div class="rs"><div class="rsl">O que suas respostas revelaram</div><div class="ar"><span class="ad adr"></span><span class="at"><strong>Déficit identificado —</strong> Sintomas confirmados em '+S_sel.length+' área(s).</span></div><div class="ar"><span class="ad ada"></span><span class="at"><strong>Padrão reconhecido —</strong> Cortisol, déficits nutricionais e microbioma agem em cascata.</span></div><div class="ar"><span class="ad adg"></span><span class="at"><strong>Boa notícia —</strong> Com o protocolo certo, melhora é percebida em 3 a 8 semanas.</span></div></div>'+
+  '<div class="rs"><div class="rsl">Seus scores de saúde</div>'+scoH+'</div>'+
+  '<div class="rs"><div class="rsl">Seu protocolo'+(ci.length?' (ajustado para sua segurança)':'')+', '+sup.length+' suplementos · marcas + horários</div>'+(ci.length?'<div class="wbox" style="margin-bottom:.75rem">'+WI+'<p>Alguns suplementos foram <strong>removidos</strong> com base nas suas condições informadas.</p></div>':'')+'<div class="ll">'+suppH+'</div></div>'+
+  '<div class="ctabl"><div class="cey">Acesso completo</div><div class="ctt">Desbloqueie o app e <em>comece hoje</em></div><div class="cds">Protocolo completo com marca exata, dose, horário e links para comprar. Mais lembretes diários, scanner de suplementos e acompanhamento de biomarcadores.</div><div class="cit">'+ctaH+'</div><div class="cdv"></div><div class="pr"><span class="pf">a partir de</span><span class="pn">R$ 29,90</span><span style="font-size:12px;color:rgba(255,255,255,.4)">/mês</span></div><p class="pnt">cancele quando quiser · acesso imediato · iOS e Android</p><button class="btnp" onclick="window.open(\'https://kiwify.com.br/SEU-LINK\',\'_blank\')">Quero meu protocolo agora →</button><p class="btnps">Pagamento 100% seguro</p></div>'+
+  '<div class="appt"><div class="apptl">Escolha seu plano</div><div style="display:flex;gap:8px;align-items:flex-end;margin-bottom:4px"><div style="flex:1"></div><div style="flex:1;text-align:center"><span class="app-badge">★ mais popular</span></div></div><div class="apppl"><div class="appp"><div class="apptl2">Mensal</div><div class="appr">R$29,90<span>/mês</span></div><div class="appd">Protocolo, lembretes, scanner</div></div><div class="appp best"><div class="apptl2">Anual</div><div class="appr">R$89,90<span>/ano</span></div><div class="appd">Tudo, análise de exames, reavaliação IA 90 dias</div></div></div></div>'+
+  '<div class="exb"><p><strong>Tem exames em mãos?</strong> Após o pagamento, envie seus exames de sangue diretamente pelo app. A IA cruza os seus biomarcadores com o protocolo e refina as indicações. Para seu perfil: '+(pri.e||[]).slice(0,3).join(', ')+'.</p></div>'+
+  '<p class="dsc">Esta avaliação é informativa e não substitui consulta médica ou nutricional.<br>Converse com um profissional de saúde antes de iniciar qualquer suplementação.</p>';
+
+  document.getElementById('qz').innerHTML=h;
+  setTimeout(function(){var k=Object.keys(sco);for(var i=0;i<k.length;i++){var el=document.getElementById('sb'+k[i].replace(/ /g,'_'));if(el){el.style.transition='width 1.4s cubic-bezier(.4,0,.2,1)';el.style.width=sco[k[i]]+'%';}}},200);
+}
+
+showSplash();
+</script>
+</body>
+</html>

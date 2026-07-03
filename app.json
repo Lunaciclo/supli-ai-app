@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "Supli AI",
+    "slug": "supli-ai",
+    "scheme": "supli-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F5F2EC"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.supliai",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Para escanear códigos de barras de suplementos e tirar fotos de rótulos/pratos",
+        "NSPhotoLibraryUsageDescription": "O aplicativo precisa de acesso à galeria para selecionar fotos dos rótulos de suplementos e pratos de refeição."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#F5F2EC"
+      },
+      "package": "com.supliai",
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "29221c10-d426-4dcc-9955-4205a7703a32"
+      }
+    }
+  }
+}
