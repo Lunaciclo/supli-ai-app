@@ -10,6 +10,7 @@ import {
   Image,
   Modal,
   ScrollView,
+  Linking,
 } from 'react-native';
 import { CameraView, useCameraPermissions, BarcodeScanningResult } from 'expo-camera';
 import { useRouter } from 'expo-router';
@@ -172,9 +173,39 @@ export default function ScanHubScreen() {
     if (!scanning || loading || data === lastScan.current) return;
     lastScan.current = data;
     setScanning(false);
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+
+    // ── Detect URL-type QR codes (linko.page, http/https links, etc.) ──
+    const isUrl = /^https?:\/\//i.test(data);
+    if (isUrl) {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+      Alert.alert(
+        'QR Code detectado',
+        'Este QR Code contém um link. Deseja abri-lo no navegador?',
+        [
+          {
+            text: 'Não',
+            style: 'cancel',
+            onPress: () => { setScanning(true); lastScan.current = null; }
+          },
+          {
+            text: 'Abrir Link',
+            onPress: () => {
+              Linking.openURL(data).catch(() => {
+                Alert.alert('Erro', 'Não foi possível abrir o link.');
+              });
+              setScanning(true);
+              lastScan.current = null;
+            }
+          }
+        ]
+      );
+      return;
+    }
+
+    // ── Standard barcode product lookup ──
     setLoading(true);
     setLoadingMessage('Buscando produto no banco...');
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
 
     const product = await scanBarcode(data);
     setLoading(false);

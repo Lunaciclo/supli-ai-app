@@ -33,65 +33,127 @@ interface Question {
 }
 
 const QUESTIONS: Question[] = [
+  // ── BLOCO 1: PERFIL ──
   {
-    id: 'goals',
-    title: 'Quais são seus objetivos?',
-    subtitle: 'Selecione todos que se aplicam',
-    type: 'multi',
-    options: [
-      { id: 'energy', label: 'Mais energia', emoji: '⚡' },
-      { id: 'focus', label: 'Foco e concentração', emoji: '🧠' },
-      { id: 'sleep', label: 'Dormir melhor', emoji: '😴' },
-      { id: 'immunity', label: 'Imunidade', emoji: '🛡️' },
-      { id: 'weight', label: 'Controle de peso', emoji: '⚖️' },
-      { id: 'muscle', label: 'Ganho muscular', emoji: '💪' },
-    ],
-  },
-  {
-    id: 'symptoms',
-    title: 'Quais sintomas você sente?',
-    subtitle: 'Selecione todos que se aplicam',
-    type: 'multi',
-    options: [
-      { id: 'fatigue', label: 'Fadiga constante', emoji: '😮‍💨' },
-      { id: 'poor-focus', label: 'Dificuldade de foco', emoji: '😵‍💫' },
-      { id: 'hair-loss', label: 'Queda de cabelo', emoji: '💇' },
-      { id: 'poor-sleep', label: 'Sono ruim', emoji: '🌙' },
-      { id: 'joint-pain', label: 'Dores articulares', emoji: '🦴' },
-    ],
-  },
-  {
-    id: 'diet',
-    title: 'Qual é sua alimentação?',
-    subtitle: 'Escolha uma opção',
+    id: 'sex',
+    title: 'Qual é o seu sexo biológico?',
+    subtitle: 'Hormônios e metabolismo são diferentes — isso muda o protocolo.',
     type: 'single',
     options: [
-      { id: 'omnivore', label: 'Onívoro', emoji: '🍖' },
-      { id: 'vegetarian', label: 'Vegetariano', emoji: '🥦' },
-      { id: 'vegan', label: 'Vegano', emoji: '🌱' },
-      { id: 'low-carb', label: 'Low carb / Carnívoro', emoji: '🥩' },
+      { id: 'm', label: 'Masculino', emoji: '♂️' },
+      { id: 'f', label: 'Feminino', emoji: '♀️' },
+      { id: 'nd', label: 'Prefiro não informar', emoji: '◎' },
+    ],
+  },
+  {
+    id: 'age',
+    title: 'Qual é a sua faixa etária?',
+    subtitle: 'Dosagens e prioridades mudam com a idade.',
+    type: 'single',
+    options: [
+      { id: '15', label: '15–24 anos', emoji: '🌱' },
+      { id: '25', label: '25–34 anos', emoji: '⚡' },
+      { id: '35', label: '35–44 anos', emoji: '🔥' },
+      { id: '45', label: '45–54 anos', emoji: '🌿' },
+      { id: '55', label: '55+ anos', emoji: '🌳' },
+    ],
+  },
+  // ── BLOCO 2: OBJETIVOS / QUEIXAS ──
+  {
+    id: 'goals',
+    title: 'Quais são suas principais queixas?',
+    subtitle: 'Selecione todos que se aplicam',
+    type: 'multi',
+    options: [
+      { id: 'energia', label: 'Me sinto cansado(a) mesmo dormindo', emoji: '⚡' },
+      { id: 'sono', label: 'Durmo mal ou acordo sem energia', emoji: '🌙' },
+      { id: 'ansiedade', label: 'Ansiedade e cabeça que não para', emoji: '🌊' },
+      { id: 'foco', label: 'Foco zero, não consigo me concentrar', emoji: '🧠' },
+      { id: 'intestino', label: 'Intestino e digestão desregulados', emoji: '🫁' },
+      { id: 'articulacoes', label: 'Dores no corpo e articulações', emoji: '🦴' },
+      { id: 'metabolismo', label: 'Não consigo emagrecer ou manter o peso', emoji: '⚖️' },
+      { id: 'pele', label: 'Cabelo caindo, pele seca ou unhas fracas', emoji: '💇' },
+      { id: 'imunidade', label: 'Fico doente com frequência', emoji: '🛡️' },
+      { id: 'hormonal', label: 'Desequilíbrio hormonal', emoji: '🔥' },
+    ],
+  },
+  // ── BLOCO 3: SAÚDE & SEGURANÇA ──
+  {
+    id: 'healthConditions',
+    title: 'Tem alguma condição de saúde diagnosticada?',
+    subtitle: 'Garante que seu protocolo seja 100% seguro para você.',
+    type: 'multi',
+    options: [
+      { id: 'cancer', label: 'Câncer (em tratamento ou histórico recente)', emoji: '🎗️' },
+      { id: 'autoimune', label: 'Doença autoimune (lúpus, artrite, Hashimoto...)', emoji: '🔬' },
+      { id: 'cardiaco', label: 'Doença cardíaca ou pressão alta', emoji: '❤️' },
+      { id: 'diabetes', label: 'Diabetes tipo 1 ou 2', emoji: '🩺' },
+      { id: 'renal', label: 'Problema renal ou hepático', emoji: '🫀' },
+      { id: 'nenhum', label: 'Nenhuma das acima', emoji: '✅' },
+    ],
+  },
+  {
+    id: 'medications',
+    title: 'Usa algum remédio todo dia?',
+    subtitle: 'Alguns suplementos interagem com medicamentos.',
+    type: 'multi',
+    options: [
+      { id: 'anticoag', label: 'Anticoagulante (warfarina, AAS...)', emoji: '💊' },
+      { id: 'antidep', label: 'Antidepressivo ou ansiolítico', emoji: '🧠' },
+      { id: 'imunosupr', label: 'Imunossupressor', emoji: '🔬' },
+      { id: 'hormonio', label: 'Reposição hormonal ou contraceptivo', emoji: '🌸' },
+      { id: 'nenhum', label: 'Não uso remédio contínuo', emoji: '✅' },
+    ],
+  },
+  // ── BLOCO 4: SINAIS DO CORPO ──
+  {
+    id: 'weight',
+    title: 'Qual é a sua relação com peso e gordura corporal?',
+    subtitle: 'Direciona para suplementos metabólicos e hormonais específicos.',
+    type: 'single',
+    options: [
+      { id: 'perder', label: 'Quero emagrecer e tenho muita dificuldade', emoji: '⚖️' },
+      { id: 'acumulo', label: 'Acumulo gordura fácil, principalmente na barriga', emoji: '🫁' },
+      { id: 'manter', label: 'Consigo manter, mas o metabolismo está lento', emoji: '🔄' },
+      { id: 'ganhar', label: 'Quero ganhar massa muscular', emoji: '💪' },
+      { id: 'ok', label: 'Estou satisfeito(a) com minha composição', emoji: '✅' },
+    ],
+  },
+  {
+    id: 'stress',
+    title: 'Como está seu nível de estresse nos últimos 3 meses?',
+    subtitle: 'Estresse crônico desequilibra hormônios e dificulta perda de peso.',
+    type: 'single',
+    options: [
+      { id: 'alto', label: 'Muito alto, sensação de estar no limite', emoji: '🔥' },
+      { id: 'mod', label: 'Moderado, estressado(a) a maior parte do tempo', emoji: '😤' },
+      { id: 'occ', label: 'Oscilante, vai e vem conforme as situações', emoji: '🌊' },
+      { id: 'baixo', label: 'Baixo, consigo gerenciar bem', emoji: '😌' },
+    ],
+  },
+  // ── BLOCO 5: TRIAGEM ESPECIAL / DIETA ──
+  {
+    id: 'diet',
+    title: 'Como é sua dieta?',
+    subtitle: 'Dieta vegana ou vegetariana cria deficiências específicas.',
+    type: 'single',
+    options: [
+      { id: 'vegano', label: 'Vegana, sem nenhum produto animal', emoji: '🌱' },
+      { id: 'veg', label: 'Vegetariana, como ovos ou laticínios', emoji: '🥦' },
+      { id: 'onivoro', label: 'Onívora, como de tudo', emoji: '🍖' },
+      { id: 'carnivora', label: 'Carnívora ou low carb', emoji: '🥩' },
     ],
   },
   {
     id: 'exercise',
-    title: 'Com que frequência você treina?',
-    subtitle: 'Escolha uma opção',
+    title: 'Como é sua rotina de exercícios?',
+    subtitle: 'Isso muda as necessidades de magnésio, proteína e recuperação.',
     type: 'single',
     options: [
-      { id: '0', label: 'Não pratico', emoji: '🛋️' },
-      { id: '1-2', label: '1–2x por semana', emoji: '🚶' },
-      { id: '3-4', label: '3–4x por semana', emoji: '🏃' },
-      { id: '5+', label: '5+ vezes por semana', emoji: '🏋️' },
-    ],
-  },
-  {
-    id: 'bloodTest',
-    title: 'Possui exame de sangue recente?',
-    subtitle: 'Ajuda a personalizar melhor',
-    type: 'single',
-    options: [
-      { id: 'yes', label: 'Sim, tenho exames', emoji: '🩸' },
-      { id: 'no', label: 'Não tenho', emoji: '📋' },
+      { id: 'alto', label: 'Treino pesado, musculação ou cardio intenso', emoji: '🏋️' },
+      { id: 'mod', label: 'Treino moderado, 2 a 3 vezes por semana', emoji: '🏃' },
+      { id: 'leve', label: 'Exercício leve, caminhadas ou alongamento', emoji: '🚶' },
+      { id: 'nao', label: 'Não me exercito no momento', emoji: '🛋️' },
     ],
   },
 ];
@@ -145,12 +207,27 @@ export default function OnboardingScreen() {
       });
       setStep(nextStep);
     } else {
+      const queixas = (answers.goals as string[]) || [];
+      // Map new diet values to legacy keys expected by supplements engine
+      const dietMap: Record<string, string> = {
+        vegano: 'vegan',
+        veg: 'vegetarian',
+        onivoro: 'omnivore',
+        carnivora: 'low-carb',
+      };
+      // Map new exercise values to legacy keys
+      const exMap: Record<string, string> = {
+        alto: '5+',
+        mod: '3-4',
+        leve: '1-2',
+        nao: '0',
+      };
       const quiz: QuizAnswers = {
-        goals: (answers.goals as string[]) || [],
-        symptoms: (answers.symptoms as string[]) || [],
-        diet: (answers.diet as string) || 'omnivore',
-        exercise: (answers.exercise as string) || '0',
-        hasBloodTest: answers.bloodTest === 'yes',
+        goals: queixas,
+        symptoms: queixas,
+        diet: dietMap[(answers.diet as string) || 'onivoro'] || 'omnivore',
+        exercise: exMap[(answers.exercise as string) || 'nao'] || '0',
+        hasBloodTest: false,
       };
       setQuizAnswers(quiz);
       router.push('/loading');
