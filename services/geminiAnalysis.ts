@@ -13,7 +13,7 @@ interface GeminiExtraction {
 }
 
 export async function analyzeLabelPhoto(base64Image: string): Promise<ScoredProduct | null> {
-  const isKeyConfigured = Boolean(GEMINI_API_KEY && GEMINI_API_KEY.trim() !== '');
+  const isKeyConfigured = Boolean(GEMINI_API_KEY && GEMINI_API_KEY?.trim() !== '');
 
   if (!isKeyConfigured && USE_MOCK_FALLBACK) {
     console.log('[Gemini Layer 3] API Key not configured. Loading high-fidelity mock data...');
