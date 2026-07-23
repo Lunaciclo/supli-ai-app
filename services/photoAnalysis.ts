@@ -10,20 +10,9 @@ export async function fallbackClaudeAnalysis(base64Image: string): Promise<Score
   // Here, the developer can plug in their Anthropic Claude API Key and call:
   // https://api.anthropic.com/v1/messages
   //
-  // For the current setup, we act as a resilient fallback that standardizes
-  // OCR content or falls back to our robust local processing engine to ensure the app NEVER crashes.
-
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      // Create a highly robust parsed product from local rules as emergency safety
-      const emergencyProduct = buildProductFromFallbackOCR(
-        'Whey Concentrado Backup',
-        'Marca Genérica',
-        'Proteína de soro de leite concentrada, lecitina de soja, aroma natural, sucralose.'
-      );
-      resolve(emergencyProduct);
-    }, 1000);
-  });
+  // Currently returning null to ensure the UI shows a proper error message
+  // instead of misleading the user with hardcoded mock data.
+  return null;
 }
 
 /**
