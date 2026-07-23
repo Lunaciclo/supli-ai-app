@@ -1,5 +1,6 @@
 import { GEMINI_API_KEY, USE_MOCK_FALLBACK } from '../constants/config';
 import { analyzeProduct, ScoredProduct, ProductNutrition } from './localScoring';
+import { Alert } from 'react-native';
 
 interface GeminiExtraction {
   name: string;
@@ -12,7 +13,7 @@ interface GeminiExtraction {
 }
 
 export async function analyzeLabelPhoto(base64Image: string): Promise<ScoredProduct | null> {
-  const isKeyConfigured = GEMINI_API_KEY && GEMINI_API_KEY !== 'AIzaSy...';
+  const isKeyConfigured = Boolean(GEMINI_API_KEY && GEMINI_API_KEY?.trim() !== '');
 
   if (!isKeyConfigured && USE_MOCK_FALLBACK) {
     console.log('[Gemini Layer 3] API Key not configured. Loading high-fidelity mock data...');
@@ -30,8 +31,8 @@ export async function analyzeLabelPhoto(base64Image: string): Promise<ScoredProd
   }
 
   try {
-    console.log('[Gemini Layer 3] Uploading base64 label image to Gemini 2.0 Flash...');
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`;
+    console.log('[Gemini Layer 3] Uploading base64 label image to Gemini Robotics ER 1.6 Preview...');
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-robotics-er-1.6-preview:generateContent?key=${GEMINI_API_KEY}`;
     
     const promptText = `
       You are an expert food science, dietetics, and supplement analysis assistant.
@@ -111,6 +112,16 @@ export async function analyzeLabelPhoto(base64Image: string): Promise<ScoredProd
     if (!response.ok) {
       const errorText = await response.text();
       console.error(`[Gemini Layer 3] API Error: ${response.status} - ${errorText}`);
+      
+      let msg = errorText;
+      try {
+        const errJson = JSON.parse(errorText);
+        if (errJson.error && errJson.error.message) {
+          msg = errJson.error.message;
+        }
+      } catch (e) {}
+      
+      Alert.alert('Gemini API Error', `Status: ${response.status}\n\n${msg}`);
       return null;
     }
 
@@ -119,11 +130,18 @@ export async function analyzeLabelPhoto(base64Image: string): Promise<ScoredProd
     
     if (!candidateText) {
       console.error('[Gemini Layer 3] Empty response candidate from Gemini.');
+      Alert.alert('Gemini Error', 'A resposta da API veio vazia ou foi bloqueada.');
       return null;
     }
 
     console.log('[Gemini Layer 3] Successfully received extraction JSON.');
-    const extraction = JSON.parse(candidateText.trim()) as GeminiExtraction;
+    
+    let cleanedText = candidateText.trim();
+    if (cleanedText.startsWith('```')) {
+      cleanedText = cleanedText.replace(/^```(json)?\n?/, '').replace(/\n?```$/, '');
+    }
+    
+    const extraction = JSON.parse(cleanedText) as GeminiExtraction;
 
     // Use our local scoring algorithm to classify and score the product based on extracted details
     const scoredProduct = analyzeProduct(
@@ -146,8 +164,9 @@ export async function analyzeLabelPhoto(base64Image: string): Promise<ScoredProd
     scoredProduct.isSupplement = extraction.isSupplement;
 
     return scoredProduct;
-  } catch (error) {
+  } catch (error: any) {
     console.error('[Gemini Layer 3] Error during Gemini analysis:', error);
+    Alert.alert('Analysis Error', error.message || String(error));
     if (USE_MOCK_FALLBACK) {
       console.log('[Gemini Layer 3] API call failed. Using mock fallback...');
       return getMockScoredProduct();
