@@ -46,7 +46,7 @@ function SuplItem({ name, meta, color, done, onToggle }: { name: string, meta: s
         <View style={[styles.suplChk, done && styles.suplChkDone]}>
           {done && (
             <Svg width="11" height="8" viewBox="0 0 12 9" fill="none">
-              <Path d="M1 4L4.5 7.5L11 1" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <Path d="M1 4L4.5 7.5L11 1" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </Svg>
           )}
         </View>
@@ -80,12 +80,12 @@ export default function HomeScreen() {
     <View style={styles.container}>
       <StatusBar style="dark" />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
-        
+
         {/* Header */}
         <View style={styles.hdr}>
           <View>
             <Text style={styles.hdrGreeting}>Bom dia,</Text>
-            <Text style={styles.hdrName}>Daniele</Text>
+            <Text style={styles.hdrName}>Supli Ai</Text>
           </View>
           <View style={styles.hdrRight}>
             <View style={styles.streakPill}>
@@ -126,7 +126,7 @@ export default function HomeScreen() {
         </View>
 
         {/* Mascot + Tips */}
-        <LinearGradient colors={['#1B4332', '#2D6A4F']} start={{x:0, y:0}} end={{x:1, y:1}} style={styles.mascoteCard}>
+        <LinearGradient colors={['#1B4332', '#2D6A4F']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.mascoteCard}>
           <View style={styles.mcSvgWrap}>
             <Mascot size={80} animate mood="happy" />
           </View>
@@ -135,7 +135,7 @@ export default function HomeScreen() {
             <Text style={styles.mcTitle}>Magnésio e temperatura</Text>
             <Text style={styles.mcSub}>O <Text style={styles.mcSubB}>magnésio</Text> que você toma à noite funciona melhor com o quarto fresco. Temperatura ideal entre <Text style={styles.mcSubB}>18 e 20°C</Text>.</Text>
             <TouchableOpacity onPress={() => Linking.openURL('https://pubmed.ncbi.nlm.nih.gov/23853635/')} style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4, gap: 4 }}>
-              <Svg width="12" height="12" viewBox="0 0 24 24" fill="none"><Path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="#74C69D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><Path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="#74C69D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></Svg>
+              <Svg width="12" height="12" viewBox="0 0 24 24" fill="none"><Path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="#74C69D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /><Path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="#74C69D" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></Svg>
               <Text style={{ fontFamily: 'DMSans_600SemiBold', fontSize: 10, color: COLORS.acl, textDecorationLine: 'underline' }}>Fonte: PubMed</Text>
             </TouchableOpacity>
             <View style={styles.tipNav}>
@@ -181,7 +181,7 @@ export default function HomeScreen() {
           </View>
           <View style={styles.proxBody}>
             <View style={styles.proxRow}>
-              <LinearGradient colors={['#4A3A8A', '#8B7FD4']} start={{x:0,y:0}} end={{x:1,y:1}} style={styles.proxCap}>
+              <LinearGradient colors={['#4A3A8A', '#8B7FD4']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.proxCap}>
                 <Svg width="18" height="24" viewBox="0 0 230 300" fill="none">
                   <Path d="M56 152Q56 38 115 38Q174 38 174 152Z" fill="rgba(255,255,255,.35)" />
                   <Path d="M56 152Q56 266 115 266Q174 266 174 152Z" fill="rgba(255,255,255,.18)" />
@@ -205,7 +205,7 @@ export default function HomeScreen() {
             <Text style={styles.secLbl}>SUPLEMENTOS DE HOJE</Text>
             <Text style={styles.secLblSub}>{doneToday}/{totalToday} ✓</Text>
           </View>
-          
+
           {protocol && protocol.length > 0 ? (
             <View style={styles.suplList}>
               {protocol.map((s, i) => (
@@ -329,22 +329,22 @@ export default function HomeScreen() {
           </View>
           <View style={styles.exameRight}>
             <Svg width="60" height="70" viewBox="0 0 58 68" fill="none">
-              <Rect x="4" y="2" width="42" height="54" rx="6" fill="#F0F7F3" stroke="#B8D4C0" strokeWidth="1.5"/>
-              <Path d="M34 2L46 14H34V2Z" fill="#B8D4C0"/>
-              <Rect x="10" y="20" width="24" height="2.5" rx="1.5" fill="#B8D4C0"/>
-              <Rect x="10" y="26" width="20" height="2.5" rx="1.5" fill="#B8D4C0"/>
-              <Rect x="10" y="33" width="26" height="14" rx="3" fill="white" stroke="#E2DDD4" strokeWidth="1"/>
-              <Polyline points="13,43 17,38 21,41 25,35 29,37 33,34" stroke="#2D6A4F" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-              <Circle cx="33" cy="34" r="2" fill="#2D6A4F"/>
-              <Circle cx="44" cy="54" r="13" fill="#2D6A4F"/>
-              <Path d="M44 46V53M44 46L41 49M44 46L47 49" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-              <Line x1="38" y1="57" x2="50" y2="57" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
+              <Rect x="4" y="2" width="42" height="54" rx="6" fill="#F0F7F3" stroke="#B8D4C0" strokeWidth="1.5" />
+              <Path d="M34 2L46 14H34V2Z" fill="#B8D4C0" />
+              <Rect x="10" y="20" width="24" height="2.5" rx="1.5" fill="#B8D4C0" />
+              <Rect x="10" y="26" width="20" height="2.5" rx="1.5" fill="#B8D4C0" />
+              <Rect x="10" y="33" width="26" height="14" rx="3" fill="white" stroke="#E2DDD4" strokeWidth="1" />
+              <Polyline points="13,43 17,38 21,41 25,35 29,37 33,34" stroke="#2D6A4F" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+              <Circle cx="33" cy="34" r="2" fill="#2D6A4F" />
+              <Circle cx="44" cy="54" r="13" fill="#2D6A4F" />
+              <Path d="M44 46V53M44 46L41 49M44 46L47 49" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              <Line x1="38" y1="57" x2="50" y2="57" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
             </Svg>
           </View>
         </View>
 
         {/* Conquista */}
-        <LinearGradient colors={[COLORS.am, COLORS.co]} start={{x:0,y:0}} end={{x:1,y:1}} style={styles.conq}>
+        <LinearGradient colors={[COLORS.am, COLORS.co]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.conq}>
           <View style={styles.conqIconWrap}>
             <Svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <Path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#E8850A" stroke="#E8850A" strokeWidth="1" strokeLinejoin="round" />
@@ -369,17 +369,17 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.bg },
   scroll: { paddingTop: 60, paddingBottom: 40 },
-  
+
   hdr: { paddingHorizontal: 20, paddingTop: 10, paddingBottom: 15, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   hdrGreeting: { fontFamily: 'DMSans_500Medium', fontSize: 11, color: COLORS.mu, marginBottom: 1 },
   hdrName: { fontFamily: 'BricolageGrotesque_800ExtraBold', fontSize: 22, color: COLORS.bk },
   hdrRight: { flexDirection: 'row', alignItems: 'center', gap: 7 },
-  streakPill: { flexDirection: 'row', alignItems: 'center', gap: 7, backgroundColor: COLORS.w, borderRadius: 14, paddingVertical: 7, paddingHorizontal: 11, borderWidth: 0.5, borderColor: COLORS.bo, shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 8, shadowOffset: {width:0,height:2}, elevation: 2 },
+  streakPill: { flexDirection: 'row', alignItems: 'center', gap: 7, backgroundColor: COLORS.w, borderRadius: 14, paddingVertical: 7, paddingHorizontal: 11, borderWidth: 0.5, borderColor: COLORS.bo, shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 8, shadowOffset: { width: 0, height: 2 }, elevation: 2 },
   streakNum: { fontFamily: 'BricolageGrotesque_800ExtraBold', fontSize: 16, color: COLORS.bk, lineHeight: 18 },
   streakLbl: { fontFamily: 'DMSans_700Bold', fontSize: 8, color: COLORS.mu, letterSpacing: 0.5, textTransform: 'uppercase' },
   streakDivider: { width: 1, height: 22, backgroundColor: COLORS.bo },
   streakSub: { fontFamily: 'DMSans_600SemiBold', fontSize: 9, color: COLORS.ac, lineHeight: 12 },
-  notifBtn: { width: 34, height: 34, borderRadius: 12, backgroundColor: COLORS.w, borderWidth: 0.5, borderColor: COLORS.bo, alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 8, shadowOffset: {width:0,height:2}, elevation: 2 },
+  notifBtn: { width: 34, height: 34, borderRadius: 12, backgroundColor: COLORS.w, borderWidth: 0.5, borderColor: COLORS.bo, alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 8, shadowOffset: { width: 0, height: 2 }, elevation: 2 },
   notifDot: { position: 'absolute', top: 6, right: 6, width: 7, height: 7, borderRadius: 3.5, backgroundColor: '#E24B4A', borderWidth: 1.5, borderColor: COLORS.bg },
 
   mascoteCard: { marginHorizontal: 20, marginBottom: 15, borderRadius: 20, padding: 15, flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 96, overflow: 'hidden' },

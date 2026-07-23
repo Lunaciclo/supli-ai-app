@@ -14,7 +14,7 @@ const COLORS = {
 
 function StreakHero({ streak }: { streak: number }) {
   return (
-    <LinearGradient colors={['#122318', '#1B4332', '#2D6A4F']} start={{x:0, y:0}} end={{x:1, y:1}} style={styles.streakHero}>
+    <LinearGradient colors={['#122318', '#1B4332', '#2D6A4F']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.streakHero}>
       <View style={styles.shLeft}>
         <Text style={styles.shNum}>{streak}</Text>
         <Text style={styles.shLbl}>dias de sequência</Text>
@@ -27,7 +27,7 @@ function StreakHero({ streak }: { streak: number }) {
             <Text style={styles.shBadgeL}>VitaPoints</Text>
           </View>
           <Svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-            <Path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#F0D090"/>
+            <Path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#F0D090" />
           </Svg>
         </View>
         <View style={styles.shBadge}>
@@ -150,7 +150,7 @@ export default function ProgressoScreen() {
       <View style={styles.progHdr}>
         <View>
           <Text style={styles.progTitle}>Progresso</Text>
-          <Text style={styles.progSub}>Daniele, continue assim!</Text>
+          <Text style={styles.progSub}>Supli Ai, continue assim!</Text>
         </View>
         <View style={styles.periodRow}>
           {['7d', '30d', '90d'].map((p) => (
@@ -208,22 +208,22 @@ export default function ProgressoScreen() {
           </View>
           <View style={styles.badgeGrid}>
             <BadgeCard bg="#EDF6F1" name="1ª semana" sub="7 dias" renderIcon={() => (
-              <Svg width="20" height="20" viewBox="0 0 24 24" fill="none"><Path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#2D6A4F"/></Svg>
+              <Svg width="20" height="20" viewBox="0 0 24 24" fill="none"><Path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#2D6A4F" /></Svg>
             )} />
             <BadgeCard bg="#FFF8E6" name="Consistente" sub="10 dias" renderIcon={() => (
-              <Svg width="20" height="20" viewBox="0 0 24 24" fill="none"><Path d="M9 18C9 18 4 15 4 10C4 7.2 6 5 8.5 5C10.2 5 11.5 5.9 12 7C12.5 5.9 13.8 5 15.5 5C18 5 20 7.2 20 10C20 15 15 18 12 21Z" fill="#E8850A"/></Svg>
+              <Svg width="20" height="20" viewBox="0 0 24 24" fill="none"><Path d="M9 18C9 18 4 15 4 10C4 7.2 6 5 8.5 5C10.2 5 11.5 5.9 12 7C12.5 5.9 13.8 5 15.5 5C18 5 20 7.2 20 10C20 15 15 18 12 21Z" fill="#E8850A" /></Svg>
             )} />
             <BadgeCard bg="#EEE8FF" name="Biohacker" sub="Exame enviado" renderIcon={() => (
-              <Svg width="20" height="20" viewBox="0 0 24 24" fill="none"><Path d="M12 22L2 9L6 3H18L22 9L12 22Z" fill="#C8C4E8" stroke="#8B7FD4" strokeWidth="1.2"/></Svg>
+              <Svg width="20" height="20" viewBox="0 0 24 24" fill="none"><Path d="M12 22L2 9L6 3H18L22 9L12 22Z" fill="#C8C4E8" stroke="#8B7FD4" strokeWidth="1.2" /></Svg>
             )} />
             <BadgeCard bg="#E6F1FB" name="Em evolução" sub="Score +20" renderIcon={() => (
-              <Svg width="20" height="20" viewBox="0 0 24 24" fill="none"><Rect x="3" y="10" width="4" height="11" rx="1.5" fill="#5B9BD5"/><Rect x="10" y="6" width="4" height="15" rx="1.5" fill="#5B9BD5"/><Rect x="17" y="2" width="4" height="19" rx="1.5" fill="#5B9BD5"/></Svg>
+              <Svg width="20" height="20" viewBox="0 0 24 24" fill="none"><Rect x="3" y="10" width="4" height="11" rx="1.5" fill="#5B9BD5" /><Rect x="10" y="6" width="4" height="15" rx="1.5" fill="#5B9BD5" /><Rect x="17" y="2" width="4" height="19" rx="1.5" fill="#5B9BD5" /></Svg>
             )} />
             <BadgeCard locked bg={COLORS.bg} name="2 semanas" sub="Faltam 2 dias" renderIcon={() => (
-              <Svg width="20" height="20" viewBox="0 0 24 24" fill="none"><Rect x="7" y="11" width="10" height="10" rx="2" stroke="#C0BDB8" strokeWidth="1.5"/><Path d="M9 11V8C9 6.3 10.3 5 12 5C13.7 5 15 6.3 15 8V11" stroke="#C0BDB8" strokeWidth="1.5"/></Svg>
+              <Svg width="20" height="20" viewBox="0 0 24 24" fill="none"><Rect x="7" y="11" width="10" height="10" rx="2" stroke="#C0BDB8" strokeWidth="1.5" /><Path d="M9 11V8C9 6.3 10.3 5 12 5C13.7 5 15 6.3 15 8V11" stroke="#C0BDB8" strokeWidth="1.5" /></Svg>
             )} />
             <BadgeCard locked bg={COLORS.bg} name="30 dias" sub="Faltam 18" renderIcon={() => (
-              <Svg width="20" height="20" viewBox="0 0 24 24" fill="none"><Rect x="7" y="11" width="10" height="10" rx="2" stroke="#C0BDB8" strokeWidth="1.5"/><Path d="M9 11V8C9 6.3 10.3 5 12 5C13.7 5 15 6.3 15 8V11" stroke="#C0BDB8" strokeWidth="1.5"/></Svg>
+              <Svg width="20" height="20" viewBox="0 0 24 24" fill="none"><Rect x="7" y="11" width="10" height="10" rx="2" stroke="#C0BDB8" strokeWidth="1.5" /><Path d="M9 11V8C9 6.3 10.3 5 12 5C13.7 5 15 6.3 15 8V11" stroke="#C0BDB8" strokeWidth="1.5" /></Svg>
             )} />
           </View>
         </View>
